@@ -38,7 +38,10 @@
 - *Pourquoi ce modèle met fin aux doublons* : dans l'ancien outillage d'Onde Libre Studio, un invité était ressaisi entre l'agenda et le suivi de production. Le passage à une table unique `invites` reliée à `episodes` via la table de jonction `episode_invites` (avec contrainte `UNIQUE (episode_id, invite_id)`) garantit une fiche unique par personne et un historique fiable.
 - *Verrouillage du pipeline* : la colonne `episodes.statut` est contrainte par une liste fermée (`idee`, `invite_confirme`, `enregistre`, `monte`, `publie`), alignée sur la validation métier.
 - *Préparation des données externes* : la table `metriques_audience` rattachée à `diffusions` stocke à la fois les métriques, l'horodatage `synced_at` et l'état de synchronisation (`ok`, `erreur`, `cache`) afin de dissocier l'affichage UI de la disponibilité immédiate de l'API externe.
-- *À compléter à l'Étape 2* : captures du schéma Supabase final, contraintes testées, et tableau des écarts éventuels entre `docs/architecture.md` (Jalon 1) et les migrations SQL réellement déployées.
+- *Implémenté à l'Étape 2* :
+  - **Migrations versionnées** : `supabase/migrations/202612140001_init_schema.sql` (10 tables, PK/FK, 10 index FK, contraintes `UNIQUE`/`CHECK`, triggers `updated_at` et `auth.users` → `profiles`) et `202612140002_rls_policies.sql` (RLS sur 10/10 tables).
+  - **Tests vérifiés** : rejet confirmé d'un statut d'épisode invalide (`'brouillon'`, violation `CHECK`) et d'un doublon `(emission_id, numero_episode)` (violation `UNIQUE`). Preuve visuelle archivée : `E2-C10-schema-supabase.png`.
+  - **Écarts positifs vs `docs/architecture.md` (Jalon 1)** : (1) ajout de `profiles.statut` (`en_attente`, `actif`, `desactive`) afin de désactiver un compte sans perdre l'historique éditorial ; (2) isolement des fonctions `SECURITY DEFINER` (`handle_new_user`, `current_user_role`) dans un schéma `private` non exposé par la Data API avec `SET search_path = ''`.
 
 ---
 
@@ -56,7 +59,8 @@
 **Brouillon amorcé au Jalon 1 :**
 - *Classification posée dès le cadrage* : séparation en 3 niveaux — données internes non sensibles (émissions, statuts d'épisodes), données personnelles sensibles (`invites.email`, `invites.telephone`), données commerciales sensibles (`campagnes_sponsors`) et secrets techniques (clés API / `service_role` exclusivement côté serveur).
 - *Architecture de résilience prévue* : appels externes effectués côté serveur + cache en base (`metriques_audience`) pour ne pas pénaliser le temps de chargement des pages et garantir un repli immédiat en cas de panne.
-- *À compléter aux Étapes 2, 4 et 5* : justification définitive du service choisi (Flux RSS / Spotify / Ausha), résultats des tests d'erreurs simulées, capture politique RLS + capture du test d'accès refusé `diffusion` → `campagnes_sponsors`.
+- *Sécurité posée dès l'Étape 2 (RLS)* : RLS activé sur 10/10 tables, séparation des clés (`sb_publishable_` côté client vs `sb_secret_` hors navigateur), blocage automatique des comptes `en_attente`/`desactive` dans `private.current_user_role()`, isolation de `campagnes_sponsors` / `episode_sponsors` pour `direction` et de `invites` pour `production`/`direction`. Preuve archivée : `E2-C13-politiques-rls.png`.
+- *À compléter aux Étapes 4 et 5* : justification définitive du service choisi (Flux RSS / Spotify / Ausha), résultats des tests d'erreurs simulées, et capture du test à 2 comptes prouvant le blocage `diffusion` → `campagnes_sponsors`.
 
 ---
 
