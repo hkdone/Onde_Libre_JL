@@ -11,7 +11,7 @@
 |---|---|---|---|---|---|
 | **1. Cadrage & Architecture** | Poser le périmètre, les tables prévues, les rôles et la note pour Camille **sans coder** | `C14` | [GEMINI.md](file:///c:/Users/jeanv/Desktop/Formation%20Cube/GEMINI.md), [architecture.md](file:///c:/Users/jeanv/Desktop/Formation%20Cube/docs/architecture.md), [note-cadrage-direction.md](file:///c:/Users/jeanv/Desktop/Formation%20Cube/docs/note-cadrage-direction.md) | **Jalon 1** | ✅ Terminé |
 | **2. Base de données & RLS** | Créer les 10 tables dans Supabase avec contraintes anti-doublons et sécurité ligne par ligne | `C10`, `C13` | Migrations SQL dans `supabase/migrations/`, schéma actif, RLS sur 100 % des tables, captures preuves | — | ✅ Terminé |
-| **3. Design System & App Web** | Concevoir les écrans (WCAG AA) et connecter l'app (≥ 3 écrans + pipeline 5 statuts) | `C9` | `DESIGN.md`, tokens TweakCN, application connectée (Épisodes, Invités, Direction) | **Jalon 2** | 🟡 Prête à démarrer |
+| **3. Design System & App Web** | Concevoir les écrans (WCAG AA) et connecter l'app (≥ 3 écrans + pipeline 5 statuts) | `C9` | `DESIGN.md`, tokens TweakCN, application connectée (Épisodes, Invités, Direction) | **Jalon 2** | 🔄 En cours — Maquettage prêt |
 | **4. Authentification & Rôles** | Activer les comptes et prouver par test qu'un rôle non autorisé est bloqué en base | `C13`, `C9` | Supabase Auth (`profiles` + trigger), 3 rôles actifs, test à 2 comptes (`diffusion` bloqué sur sponsors) | **Jalon 3** | ⬜ À venir |
 | **5. Intégration API / MCP** | Rapatrier des données externes (RSS, Spotify ou Ausha) et gérer les 3 cas d'erreur | `C11`, `C12` | Route serveur / Edge Function sécurisée, gestion indisponible / vide / invalide + cache, justification écrite | — | ⬜ À venir |
 | **6. Production, Doc & Dossier** | Déployer sur Vercel via GitHub, finaliser les guides et boucler le dossier écrit RNCP | `C14` | Repo GitHub + `CHANGELOG.md`, app en ligne, guide d'usage + dépannage, PDF ≤ 20 p. (J-5 + 100 % `learning.cube.fr`) | — | ⬜ À venir |
@@ -79,10 +79,20 @@ Le **RLS (Row Level Security)** s'applique table par table directement dans Post
   - *Ajout positif 2* : placement des fonctions `SECURITY DEFINER` (`handle_new_user`, `current_user_role`, `set_updated_at`) dans un schéma `private` non exposé par la Data API, avec `SET search_path = ''`, afin d'éviter toute exposition RPC publique.
   - *Note `get_advisors`* : 0 alerte de sécurité sur nos 10 tables/fonctions (seul `public.rls_auto_enable()` natif de l'option dashboard apparaît en `WARN`) ; 1 `WARN` perf sur `episodes` dû aux deux politiques `UPDATE` distinctes (`production`/`direction` vs `diffusion`), conservé volontairement pour isoler le passage `monte` → `publie`.
 
-### Étape 3 — Design System & Application Web (Jalon 2) — 🟡 Prête à démarrer
-- **À décider avant de coder** : choix stack front (Next.js App Router vs React + Vite + Edge Functions) ; rédaction de `DESIGN.md` + tokens TweakCN (WCAG AA : contraste ≥ 4.5:1, base 16 px, statut = couleur + icône + libellé).
-- **Livrables attendus** : ≥ 3 écrans connectés (Épisodes/Pipeline, Invités, Pilotage Direction) + états vide/chargement/erreur.
-- **Journal d'exécution & écarts maquette/livré** : *(à compléter à l'Étape 3)*.
+### Étape 3 — Design System & Application Web (Jalon 2) — 🔄 En cours (Phase 3A terminée)
+- **Stack validée** : **Next.js (App Router + Tailwind CSS)** avec tokens **TweakCN**.
+- **Phase 3A — Conception UX, Design System & Maquettage (complétée)** :
+  - [x] Créer la branche `Etape_3` depuis `Etape_2`.
+  - [x] Rédiger [ux-conception.md](file:///c:/Users/jeanv/Desktop/Formation%20Cube/docs/ux-conception.md) (3 personas, 3 User Flows Mermaid avec cas d'erreur, wireframes basse fidélité mobile-first, Gestalt & divulgation progressive).
+  - [x] Rédiger [DESIGN.md](file:///c:/Users/jeanv/Desktop/Formation%20Cube/docs/DESIGN.md) (direction artistique *Studio audio indépendant premium*, palette 60/30/10, tokens TweakCN, 5 statuts WCAG AA avec icône + libellé, typo 3 niveaux, états vide/chargement/erreur).
+  - [x] Créer la maquette interactive autonome [index.html](file:///c:/Users/jeanv/Desktop/Formation%20Cube/docs/maquettes/index.html) et la note de passation [note-relais.md](file:///c:/Users/jeanv/Desktop/Formation%20Cube/docs/maquettes/note-relais.md).
+  - [x] **Itération Maquette v1 → v2** *(retour utilisateur Chapitre 6)* : refonte responsive mobile/tablette (barre de navigation basse mobile, pilules de statut 1-tap, vue Invités en 2 temps avec retour, Campagnes Sponsors en cartes mobiles, tiroir transformé en *Bottom Sheet*) + **support progressif smartphones pliants (Fold 6 / iPhone pliant : écran fermé `344 px`, mode déplié *Dual-Pane* avec charnière centrale protégée et standard W3C `viewport-segments`)** + polish éditorial premium, capitalisés dans [DESIGN.md](file:///c:/Users/jeanv/Desktop/Formation%20Cube/docs/DESIGN.md).
+- **Phase 3B — Application Next.js connectée à Supabase (réalisée)** :
+  - [x] Initialiser l'application Next.js (App Router + TypeScript + Tailwind v4) + installer `@supabase/supabase-js` et `@supabase/ssr` + `.env.local` (hors Git).
+  - [x] Injecter un jeu de données de démonstration idempotent (`supabase/seed.sql` : 6 émissions, 9 épisodes, 4 invités, 3 campagnes sponsors).
+  - [x] Développer les 3 écrans connectés ([episodes/page.tsx](file:///c:/Users/jeanv/Desktop/Formation%20Cube/src/app/episodes/page.tsx), [invites/page.tsx](file:///c:/Users/jeanv/Desktop/Formation%20Cube/src/app/invites/page.tsx), [pilotage/page.tsx](file:///c:/Users/jeanv/Desktop/Formation%20Cube/src/app/pilotage/page.tsx)) + page `/login`.
+  - [ ] Archiver les captures *Maquettes vs Écrans livrés* dans `docs/preuves/` et compléter `Q1` dans [dossier-rncp-brouillon.md](file:///c:/Users/jeanv/Desktop/Formation%20Cube/docs/dossier-rncp-brouillon.md).
+- **Journal d'exécution & écarts maquette/livré** : *(à compléter à l'issue de la Phase 3B)*.
 
 ### Étape 4 — Authentification & Rôles (Jalon 3) — ⬜ À venir
 - **Attendus** : Supabase Auth par email + mot de passe, aiguillage post-connexion selon `role` et `statut`, test à 2 comptes dans 2 fenêtres prouvant que `diffusion` est bloqué sur `campagnes_sponsors` (erreur RLS / 0 ligne).

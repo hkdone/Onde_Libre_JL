@@ -1,0 +1,2215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Onde Libre Studio — Maquette Interactive v2 (Jalon 2)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --background: #FAF8F5;
+      --foreground: #1C1917;
+      --card: #FFFFFF;
+      --muted: #F2EFE9;
+      --muted-foreground: #57534E;
+      --border: #E5E0D8;
+      --input: #D6D0C6;
+      --primary: #B8432E;
+      --primary-hover: #963423;
+      --primary-foreground: #FFFFFF;
+      --accent: #FEF3C7;
+      --accent-foreground: #92400E;
+      --danger-bg: #FEF2F2;
+      --danger-text: #991B1B;
+      --danger-border: #FECACA;
+      --radius: 10px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 2px rgba(28, 25, 23, 0.05), 0 1px 3px rgba(28, 25, 23, 0.04);
+      --shadow-md: 0 6px 18px rgba(28, 25, 23, 0.07), 0 2px 6px rgba(28, 25, 23, 0.04);
+      --shadow-sheet: 0 -8px 32px rgba(28, 25, 23, 0.16);
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--foreground);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Bandeau Maquette (repliable sur mobile) */
+    .mockup-bar {
+      background: #1C1917;
+      color: #FAF8F5;
+      padding: 10px 20px;
+      font-size: 14px;
+      border-bottom: 2px solid var(--primary);
+    }
+
+    .mockup-bar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .mockup-bar-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+    }
+
+    .mockup-tag {
+      background: var(--primary);
+      color: #FFFFFF;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .mockup-toggle-mobile {
+      display: none;
+      background: #292524;
+      color: #FAF8F5;
+      border: 1px solid #57534E;
+      border-radius: var(--radius-sm);
+      padding: 6px 12px;
+      min-height: 40px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mockup-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mockup-controls label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #E5E0D8;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .mockup-controls select {
+      background: #292524;
+      color: #FAF8F5;
+      border: 1px solid #57534E;
+      border-radius: var(--radius-sm);
+      padding: 6px 10px;
+      min-height: 40px;
+      font-family: inherit;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    /* Layout App */
+    .app-shell {
+      display: flex;
+      min-height: calc(100vh - 60px);
+    }
+
+    .sidebar {
+      width: 264px;
+      flex-shrink: 0;
+      background: var(--card);
+      border-right: 1px solid var(--border);
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 8px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      background: var(--primary);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(184, 67, 46, 0.28);
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 13px;
+      color: var(--muted-foreground);
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 16px;
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--foreground);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-btn:hover { background: var(--muted); }
+
+    .nav-btn[aria-current="page"] {
+      background: #FDF2F0;
+      color: var(--primary-hover);
+      border-color: #F3D1CA;
+      font-weight: 600;
+    }
+
+    .user-card {
+      background: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      font-size: 14px;
+    }
+
+    .user-role-pill {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* En-tête mobile sticky + Bottom Nav (masqués sur desktop/tablette) */
+    .mobile-topbar {
+      display: none;
+    }
+
+    .bottom-nav {
+      display: none;
+    }
+
+    /* Main Content */
+    .main {
+      flex: 1;
+      min-width: 0;
+      padding: 28px 32px 56px;
+    }
+
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 0 0 4px;
+      letter-spacing: -0.01em;
+    }
+
+    h2 {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.3;
+      margin: 0;
+    }
+
+    .page-subtitle {
+      color: var(--muted-foreground);
+      margin: 0;
+      font-size: 15px;
+    }
+
+    /* Buttons & Inputs */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--foreground);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:hover { background: var(--muted); }
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-foreground);
+    }
+
+    .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      border: 1px solid var(--input);
+      border-radius: var(--radius-sm);
+      background: var(--card);
+      color: var(--foreground);
+      font-family: inherit;
+      font-size: 16px;
+    }
+
+    .textarea { min-height: 88px; resize: vertical; }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .toggle-btn {
+      min-height: 42px;
+      padding: 6px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--foreground);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .toggle-btn[aria-pressed="true"] {
+      background: var(--foreground);
+      color: var(--background);
+      border-color: var(--foreground);
+    }
+
+    /* Pilules statut mobile */
+    .mobile-status-pills {
+      display: none;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .pill-filter {
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--foreground);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-filter[aria-pressed="true"] {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    /* Status Badges (Jamais la couleur seule) */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .status-idee { background: #F1F5F9; color: #334155; border-color: #CBD5E1; }
+    .status-invite_confirme { background: #EFF6FF; color: #1D4ED8; border-color: #BFDBFE; }
+    .status-enregistre { background: #FEF3C7; color: #92400E; border-color: #FDE68A; }
+    .status-monte { background: #F3E8FF; color: #6B21A8; border-color: #DDD6FE; }
+    .status-publie { background: #ECFDF5; color: #065F46; border-color: #A7F3D0; }
+    .status-bloque { background: var(--danger-bg); color: var(--danger-text); border-color: var(--danger-border); }
+
+    /* Kanban */
+    .kanban-board {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(225px, 1fr));
+      gap: 16px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      scroll-snap-type: x proximity;
+    }
+
+    .kanban-col {
+      background: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 360px;
+      scroll-snap-align: start;
+    }
+
+    .kanban-col-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .col-count {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 9999px;
+      padding: 2px 9px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .episode-card {
+      width: 100%;
+      text-align: left;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-family: inherit;
+      color: var(--foreground);
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+    }
+
+    .episode-card.is-blocked {
+      border-left-color: var(--primary);
+    }
+
+    .episode-card:hover {
+      border-color: var(--primary);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-1px);
+    }
+
+    .episode-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted-foreground);
+      font-weight: 600;
+    }
+
+    .episode-title {
+      font-weight: 600;
+      font-size: 15px;
+      line-height: 1.38;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .episode-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--muted-foreground);
+      padding-top: 4px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .blocker-box {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger-text);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    /* Table / List */
+    .card-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 15px;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted-foreground);
+      background: var(--muted);
+    }
+
+    tr.clickable-row { cursor: pointer; }
+    tr.clickable-row:hover { background: #FAF8F5; }
+
+    /* Master-Detail Invités */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .guest-item {
+      width: 100%;
+      text-align: left;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--foreground);
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .guest-item:hover { border-color: var(--primary); }
+
+    .guest-item[aria-selected="true"] {
+      border-color: var(--primary);
+      background: #FDF2F0;
+    }
+
+    .avatar-monogram {
+      width: 42px;
+      height: 42px;
+      border-radius: 9999px;
+      background: var(--muted);
+      border: 1px solid var(--border);
+      color: var(--foreground);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 15px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .guest-item[aria-selected="true"] .avatar-monogram {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .mobile-back-btn {
+      display: none;
+      margin-bottom: 12px;
+    }
+
+    /* Direction Hero & KPI */
+    .direction-hero {
+      background: linear-gradient(135deg, #FFFFFF 0%, #FDF6F0 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      text-align: left;
+      font-family: inherit;
+      color: var(--foreground);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-card.is-clickable {
+      cursor: pointer;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .kpi-card.is-clickable:hover { border-color: var(--primary); box-shadow: var(--shadow-md); }
+
+    .kpi-label {
+      font-size: 14px;
+      color: var(--muted-foreground);
+      font-weight: 600;
+    }
+
+    .kpi-value {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 700;
+      margin: 6px 0 2px;
+    }
+
+    .pipeline-bar {
+      display: flex;
+      height: 14px;
+      border-radius: 9999px;
+      overflow: hidden;
+      background: var(--muted);
+      margin: 16px 0;
+    }
+
+    /* Sponsor mobile cards (remplacent le tableau sur < 768px) */
+    .sponsor-cards-mobile { display: none; }
+
+    .sponsor-card-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      background: var(--background);
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Stepper interactif 5 étapes dans tiroir */
+    .stepper-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .step-btn {
+      width: 100%;
+      min-height: 46px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--foreground);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .step-btn:hover:not(:disabled) { border-color: var(--primary); background: #FAF8F5; }
+
+    .step-btn[aria-checked="true"] {
+      border-color: var(--primary);
+      background: #FDF2F0;
+      font-weight: 700;
+    }
+
+    .step-btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    /* Banners & Empty/Loading/Error */
+    .info-banner {
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1E3A8A;
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 15px;
+    }
+
+    .error-banner {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger-text);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .empty-state {
+      background: var(--card);
+      border: 1px dashed var(--input);
+      border-radius: var(--radius);
+      padding: 40px 24px;
+      text-align: center;
+    }
+
+    .skeleton-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .skeleton-box {
+      height: 140px;
+      border-radius: var(--radius);
+      background: linear-gradient(90deg, #F2EFE9 25%, #FAF8F5 50%, #F2EFE9 75%);
+      background-size: 200% 100%;
+      animation: pulse 1.4s infinite;
+    }
+
+    @keyframes pulse {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* Drawer / Bottom Sheet */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 25, 23, 0.45);
+      display: none;
+      justify-content: flex-end;
+      z-index: 50;
+    }
+
+    .overlay.open { display: flex; }
+
+    .drawer {
+      width: 100%;
+      max-width: 480px;
+      background: var(--card);
+      height: 100%;
+      overflow-y: auto;
+      padding: 24px;
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .sheet-handle { display: none; }
+
+    .drawer-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .drawer-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      background: var(--card);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #1C1917;
+      color: #FAF8F5;
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      z-index: 60;
+      display: none;
+    }
+
+    .toast.show { display: block; }
+
+    /* ================= TABLETTE (768px - 1199px) ================= */
+    @media (max-width: 1199px) {
+      .sidebar { width: 216px; padding: 20px 12px; }
+      .main { padding: 24px 22px 48px; }
+      .kanban-board { grid-template-columns: repeat(5, 268px); }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .split-grid { grid-template-columns: 280px 1fr; gap: 16px; }
+    }
+
+    /* ================= MOBILE (< 768px) ================= */
+    @media (max-width: 767px) {
+      .mockup-bar { padding: 8px 14px; }
+      .mockup-toggle-mobile { display: inline-flex; align-items: center; }
+      .mockup-controls {
+        display: none;
+        width: 100%;
+        padding-top: 10px;
+        border-top: 1px solid #292524;
+      }
+      .mockup-controls.open { display: flex; flex-direction: column; align-items: stretch; }
+      .mockup-controls label { justify-content: space-between; }
+
+      .sidebar { display: none; }
+
+      .mobile-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background: var(--card);
+        border-bottom: 1px solid var(--border);
+        padding: 10px 16px;
+      }
+
+      .app-shell {
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      .main {
+        padding: 18px 16px calc(88px + env(safe-area-inset-bottom));
+      }
+
+      h1 { font-size: 24px; }
+
+      .toolbar-group { width: 100%; }
+      .toolbar-group .select { width: 100% !important; }
+      .view-toggle-desktop { display: none; }
+      .mobile-status-pills { display: flex; }
+
+      .kanban-board { grid-template-columns: 1fr; overflow-x: visible; }
+      .kanban-col { min-height: auto; }
+
+      .split-grid { grid-template-columns: 1fr; }
+      .guests-list-pane.is-hidden-mobile { display: none; }
+      .guests-detail-pane.is-hidden-mobile { display: none; }
+      .mobile-back-btn { display: inline-flex; }
+
+      .direction-hero svg { display: none; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .kpi-card { padding: 14px; }
+      .kpi-value { font-size: 26px; }
+
+      .sponsor-table-desktop { display: none; }
+      .sponsor-cards-mobile { display: block; }
+      .skeleton-grid { grid-template-columns: 1fr; }
+
+      /* Bottom Navigation fixe mobile */
+      .bottom-nav {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 40;
+        background: var(--card);
+        border-top: 1px solid var(--border);
+        padding: 8px 10px calc(10px + env(safe-area-inset-bottom));
+        min-height: 64px;
+        box-shadow: 0 -4px 16px rgba(28, 25, 23, 0.08);
+      }
+
+      .hinge-spacer { display: none; }
+
+      .bottom-nav-btn {
+        min-height: 50px;
+        border: none;
+        background: transparent;
+        color: var(--muted-foreground);
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+      }
+
+      .bottom-nav-btn[aria-current="page"] {
+        color: var(--primary);
+        background: #FDF2F0;
+      }
+
+      /* Bottom Sheet sur mobile */
+      .overlay {
+        align-items: flex-end;
+        justify-content: center;
+      }
+
+      .drawer {
+        max-width: 100%;
+        height: auto;
+        max-height: 88vh;
+        border-left: none;
+        border-top: 1px solid var(--border);
+        border-radius: 20px 20px 0 0;
+        padding: 12px 18px calc(18px + env(safe-area-inset-bottom));
+        box-shadow: var(--shadow-sheet);
+      }
+
+      .sheet-handle {
+        display: block;
+        width: 44px;
+        height: 4px;
+        border-radius: 9999px;
+        background: var(--input);
+        margin: 0 auto 8px;
+      }
+
+      .drawer-actions {
+        position: sticky;
+        bottom: 0;
+        padding-bottom: 4px;
+      }
+
+      .toast {
+        bottom: 78px;
+        left: 16px;
+        right: 16px;
+        text-align: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+
+    /* ================= SMARTPHONES PLIANTS (Fold 6 / iPhone Pliant) ================= */
+    @media (max-width: 374px) {
+      .main { padding: 14px 12px calc(84px + env(safe-area-inset-bottom)); }
+      h1 { font-size: 21px; }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .btn { min-height: 48px; padding: 8px 12px; font-size: 14px; }
+      .episode-card { padding: 12px; }
+    }
+
+    /* Standard W3C Viewport Segments (appareils pliants natifs) */
+    @media (horizontal-viewport-segments: 2) {
+      .sidebar { display: none; }
+      .fold-dual-pane {
+        display: grid;
+        grid-template-columns: env(viewport-segment-width 0 0) 1fr;
+        column-gap: calc(env(viewport-segment-left 1 0) - env(viewport-segment-width 0 0));
+      }
+      .bottom-nav {
+        grid-template-columns: 1fr 1fr calc(env(viewport-segment-left 1 0) - env(viewport-segment-width 0 0)) 1fr;
+      }
+      .hinge-spacer { display: block; }
+      .guests-list-pane.is-hidden-mobile,
+      .guests-detail-pane.is-hidden-mobile { display: block !important; }
+      .mobile-back-btn { display: none !important; }
+      .sponsor-table-desktop { display: none; }
+      .sponsor-cards-mobile { display: block; }
+    }
+
+    @media (vertical-viewport-segments: 2) {
+      .app-shell { flex-direction: column; }
+      .sidebar {
+        width: 100%;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 18px;
+        gap: 16px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .sidebar > div:first-child {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex: 1;
+        min-width: 0;
+      }
+      .brand { padding: 0; border-bottom: none; }
+      .brand-sub { display: none; }
+      .nav-list { flex-direction: row; margin-top: 0; gap: 6px; }
+      .nav-btn { width: auto; white-space: nowrap; padding: 8px 12px; }
+      .sidebar > .user-card { display: none; }
+      .main { padding: 18px 20px 32px; }
+      .drawer { max-height: 46vh; }
+    }
+
+    /* Simulateur Pliant intégré à la maquette pour démonstration jury */
+    body.is-fold-closed,
+    body.is-fold-open {
+      background: #E7E2D8;
+    }
+
+    body.is-fold-closed .app-shell {
+      max-width: 344px;
+      margin: 16px auto 80px;
+      min-height: 760px;
+      background: var(--background);
+      border: 6px solid #1C1917;
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 20px 44px rgba(28, 25, 23, 0.22);
+      flex-direction: column;
+    }
+
+    body.is-fold-closed .sidebar { display: none; }
+    body.is-fold-closed .mobile-topbar { display: flex; position: static; }
+    body.is-fold-closed .main { padding: 14px 12px 24px; }
+    body.is-fold-closed h1 { font-size: 21px; }
+    body.is-fold-closed .kpi-grid { grid-template-columns: 1fr; }
+    body.is-fold-closed .kanban-board { grid-template-columns: 1fr; }
+    body.is-fold-closed .view-toggle-desktop { display: none; }
+    body.is-fold-closed .mobile-status-pills { display: flex; }
+    body.is-fold-closed .sponsor-table-desktop { display: none; }
+    body.is-fold-closed .sponsor-cards-mobile { display: block; }
+    body.is-fold-closed .split-grid { grid-template-columns: 1fr; }
+    body.is-fold-closed .guests-list-pane.is-hidden-mobile,
+    body.is-fold-closed .guests-detail-pane.is-hidden-mobile { display: none; }
+    body.is-fold-closed .mobile-back-btn { display: inline-flex; }
+    body.is-fold-closed .bottom-nav { position: sticky; bottom: 0; }
+
+    body.is-fold-open .app-shell {
+      max-width: 760px;
+      margin: 16px auto 88px;
+      min-height: 700px;
+      background: var(--background);
+      border: 6px solid #1C1917;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 22px 48px rgba(28, 25, 23, 0.22);
+      flex-direction: column;
+      position: relative;
+    }
+
+    body.is-fold-open .app-shell::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 24px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, rgba(28,25,23,0) 0%, rgba(28,25,23,0.06) 50%, rgba(28,25,23,0) 100%);
+      border-left: 1px dashed rgba(184, 67, 46, 0.25);
+      border-right: 1px dashed rgba(184, 67, 46, 0.25);
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    body.is-fold-open .sidebar { display: none; }
+    body.is-fold-open .mobile-topbar { display: flex; position: static; }
+    body.is-fold-open .main { padding: 18px 18px 24px; }
+    body.is-fold-open h1 { font-size: 22px; }
+    body.is-fold-open .bottom-nav {
+      position: sticky;
+      bottom: 0;
+      grid-template-columns: 1fr 1fr 28px 1fr;
+      padding: 8px 10px 10px;
+      min-height: 64px;
+    }
+    body.is-fold-open .hinge-spacer { display: block; }
+    body.is-fold-open .guests-list-pane.is-hidden-mobile,
+    body.is-fold-open .guests-detail-pane.is-hidden-mobile { display: block !important; }
+    body.is-fold-open .mobile-back-btn { display: none !important; }
+    body.is-fold-open .sponsor-table-desktop { display: none; }
+    body.is-fold-open .sponsor-cards-mobile { display: block; }
+
+    .history-card-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      background: var(--background);
+      margin-bottom: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .blocker-action-card {
+      width: 100%;
+      text-align: left;
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger-text);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .blocker-action-card:hover { border-color: var(--primary); }
+
+    .fold-dual-pane {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .fold-pane {
+      min-width: 0;
+    }
+
+    .fold-hinge-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary-hover);
+      background: #FDF2F0;
+      border: 1px solid #F3D1CA;
+      border-radius: 9999px;
+      padding: 2px 10px;
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="mockup-bar" role="region" aria-label="Contrôles de simulation de la maquette">
+    <div class="mockup-bar-inner">
+      <div class="mockup-bar-title">
+        <span class="mockup-tag">Maquette v2 · Jalon 2</span>
+        <span>Onde Libre Studio</span>
+      </div>
+      <button class="mockup-toggle-mobile" id="mockupToggleBtn" aria-expanded="false" aria-controls="mockupControls">
+        Rôle &amp; État ▾
+      </button>
+      <div class="mockup-controls" id="mockupControls">
+        <label>
+          Rôle :
+          <select id="roleSelect" aria-label="Changer le rôle simulé">
+            <option value="direction">Direction — Camille</option>
+            <option value="production">Production — Léa</option>
+            <option value="diffusion">Diffusion — Hugo</option>
+          </select>
+        </label>
+        <label>
+          Format :
+          <select id="deviceSelect" aria-label="Simuler le format d'écran">
+            <option value="auto">Écran réel (Auto)</option>
+            <option value="fold-closed">Pliant fermé (344 px · Fold 6)</option>
+            <option value="fold-open">Pliant déplié (740 px · Dual-Pane)</option>
+          </select>
+        </label>
+        <label>
+          État :
+          <select id="stateSelect" aria-label="Changer l'état d'affichage">
+            <option value="normal">Données réalistes</option>
+            <option value="long">Textes longs</option>
+            <option value="empty">État vide (0)</option>
+            <option value="loading">Chargement</option>
+            <option value="error">Erreur réseau</option>
+          </select>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Topbar Mobile Sticky -->
+  <header class="mobile-topbar">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div class="brand-mark" style="width:34px;height:34px;" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+      </div>
+      <div>
+        <div style="font-family:var(--font-display);font-weight:700;font-size:17px;line-height:1.1;">Onde Libre</div>
+        <div id="mobileRoleBadge" style="font-size:12px;color:var(--muted-foreground);"></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Navigation principale">
+      <div>
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-name">Onde Libre</div>
+            <div class="brand-sub">Studio Podcast · Nantes</div>
+          </div>
+        </div>
+
+        <nav class="nav-list" aria-label="Écrans métier">
+          <button class="nav-btn" data-tab="episodes" aria-current="page">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/></svg>
+            Épisodes &amp; Pipeline
+          </button>
+          <button class="nav-btn" data-tab="invites">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Invités
+          </button>
+          <button class="nav-btn" data-tab="direction">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            Pilotage Direction
+          </button>
+        </nav>
+      </div>
+
+      <div class="user-card" id="sidebarUserCard"></div>
+    </aside>
+
+    <main class="main" id="mainContent" tabindex="-1"></main>
+  </div>
+
+  <!-- Bottom Navigation Mobile -->
+  <nav class="bottom-nav" aria-label="Navigation mobile">
+    <button class="bottom-nav-btn" data-tab="episodes" aria-current="page">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/></svg>
+      <span>Épisodes</span>
+    </button>
+    <button class="bottom-nav-btn" data-tab="invites">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+      <span>Invités</span>
+    </button>
+    <span class="hinge-spacer" aria-hidden="true"></span>
+    <button class="bottom-nav-btn" data-tab="direction">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+      <span>Pilotage</span>
+    </button>
+  </nav>
+
+  <!-- Tiroir latéral (Desktop/Tablette) / Bottom Sheet (Mobile) -->
+  <div class="overlay" id="drawerOverlay" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer" id="drawerContent"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const STATUS_META = {
+      idee: {
+        label: 'Idée',
+        cls: 'status-idee',
+        icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>'
+      },
+      invite_confirme: {
+        label: 'Invité confirmé',
+        cls: 'status-invite_confirme',
+        icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg>'
+      },
+      enregistre: {
+        label: 'Enregistré',
+        cls: 'status-enregistre',
+        icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>'
+      },
+      monte: {
+        label: 'Monté',
+        cls: 'status-monte',
+        icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/></svg>'
+      },
+      publie: {
+        label: 'Publié',
+        cls: 'status-publie',
+        icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>'
+      }
+    };
+
+    const STATUS_ORDER = ['idee', 'invite_confirme', 'enregistre', 'monte', 'publie'];
+
+    const ROLES = {
+      direction: { name: 'Camille Vasseur', label: 'Direction (accès complet)' },
+      production: { name: 'Léa Martin', label: 'Production éditoriale' },
+      diffusion: { name: 'Hugo Bernard', label: 'Diffusion & audience' }
+    };
+
+    const EMISSIONS = [
+      { id: 'em1', titre: 'Voix de Loire', type: 'original', rentree: false },
+      { id: 'em2', titre: 'Mécaniques Sociales', type: 'original', rentree: false },
+      { id: 'em3', titre: 'Atelier Fondateurs', type: 'marque', rentree: false },
+      { id: 'em4', titre: 'Futurs Croisés', type: 'original', rentree: true },
+      { id: 'em5', titre: 'Nantes Demain', type: 'marque', rentree: true },
+      { id: 'em6', titre: 'Ondes Courtes', type: 'original', rentree: true }
+    ];
+
+    let episodes = [
+      { id: 'ep1', emissionId: 'em4', numero: 1, titre: 'Sobriété numérique dans les rédactions locales', statut: 'idee', dateCible: '22 sept. 2026', invites: ['Claire Moreau'], blocage: '' },
+      { id: 'ep2', emissionId: 'em6', numero: 1, titre: 'Les coulisses du sound design documentaire', statut: 'idee', dateCible: '29 sept. 2026', invites: [], blocage: 'En attente de validation du budget studio externe.' },
+      { id: 'ep3', emissionId: 'em5', numero: 1, titre: 'Mobilités douces sur la façade atlantique', statut: 'invite_confirme', dateCible: '18 sept. 2026', invites: ['Marc Delacroix'], blocage: '' },
+      { id: 'ep4', emissionId: 'em1', numero: 14, titre: 'Archivage sonore des quartiers portuaires', statut: 'invite_confirme', dateCible: '15 sept. 2026', invites: ['Sofia Benali'], blocage: 'Invitée demande un décalage de créneau de 48 h.' },
+      { id: 'ep5', emissionId: 'em2', numero: 21, titre: 'Travail asynchrone et santé mentale des équipes', statut: 'enregistre', dateCible: '10 sept. 2026', invites: ['Claire Moreau', 'Dr. Thomas Garnier'], blocage: '' },
+      { id: 'ep6', emissionId: 'em3', numero: 9, titre: 'Financer un média indépendant sans lever de fonds', statut: 'monte', dateCible: '06 sept. 2026', invites: ['Marc Delacroix'], blocage: '' },
+      { id: 'ep7', emissionId: 'em1', numero: 13, titre: 'Les métiers invisibles de la radio publique', statut: 'monte', dateCible: '04 sept. 2026', invites: ['Sofia Benali'], blocage: '' },
+      { id: 'ep8', emissionId: 'em1', numero: 12, titre: 'Écrire pour l’oreille : la grammaire du récit audio', statut: 'publie', dateCible: '28 août 2026', invites: ['Claire Moreau'], blocage: '' },
+      { id: 'ep9', emissionId: 'em2', numero: 20, titre: 'Coopératives culturelles : retour d’expérience sur 5 ans', statut: 'publie', dateCible: '21 août 2026', invites: ['Dr. Thomas Garnier'], blocage: '' }
+    ];
+
+    const guests = [
+      { id: 'g1', initials: 'CM', nom: 'Claire Moreau', org: 'CNRS — Chercheuse médias', canal: 'Email professionnel', email: 'c.moreau@exemple-cnrs.fr', tel: '06 12 34 56 78', notes: 'Préfère les enregistrements le matin avant 11 h. Micro statique validé.' },
+      { id: 'g2', initials: 'MD', nom: 'Marc Delacroix', org: 'Atelier Atlantique', canal: 'Téléphone / Signal', email: 'marc@atelier-atlantique.exemple', tel: '06 98 76 54 32', notes: 'Disponible en présentiel au studio de Nantes.' },
+      { id: 'g3', initials: 'SB', nom: 'Sofia Benali', org: 'Collectif Portuaire', canal: 'LinkedIn puis Email', email: 'sofia.benali@exemple-asso.org', tel: '07 45 23 11 09', notes: 'Envoyer le conducteur 72 h avant la session.' },
+      { id: 'g4', initials: 'TG', nom: 'Dr. Thomas Garnier', org: 'Observatoire du Travail', canal: 'Attachée de presse', email: 'presse@obs-travail.exemple', tel: '01 44 55 66 77', notes: 'Valide les citations avant diffusion finale.' }
+    ];
+
+    const campaigns = [
+      { id: 'c1', annonceur: 'Maison Loire Éditions', campagne: 'Rentrée littéraire audio', perimetre: 'Mid-roll · 4 épisodes', budget: '8 500 €', periode: 'Sept. – Oct. 2026', statut: 'Active', episodes: 'Voix de Loire #12, #13' },
+      { id: 'c2', annonceur: 'Crédit Coopératif Ouest', campagne: 'Épargne solidaire', perimetre: 'Pre-roll · 6 épisodes', budget: '14 200 €', periode: 'Sept. – Déc. 2026', statut: 'Négociation finalisée', episodes: 'Futurs Croisés #01, Nantes Demain #01' },
+      { id: 'c3', annonceur: 'Festival Scopitone', campagne: 'Pass Culture & Son', perimetre: 'Post-roll · 3 épisodes', budget: '4 800 €', periode: 'Sept. 2026', statut: 'Terminée', episodes: 'Mécaniques Sociales #20' }
+    ];
+
+    let state = {
+      tab: 'episodes',
+      role: 'direction',
+      simState: 'normal',
+      deviceMode: 'auto',
+      viewMode: 'kanban',
+      filterEmission: 'all',
+      mobileStatusFilter: 'all',
+      onlyBlocked: false,
+      searchGuest: '',
+      selectedGuestId: 'g1',
+      selectedEpisodeId: 'ep4',
+      mobileGuestDetailOpen: false,
+      draftStatus: null
+    };
+
+    function isFoldDualPane() {
+      return state.deviceMode === 'fold-open' || (window.matchMedia && window.matchMedia('(horizontal-viewport-segments: 2)').matches);
+    }
+
+    function getEmissionName(id) {
+      const found = EMISSIONS.find(e => e.id === id);
+      return found ? found.titre : 'Émission';
+    }
+
+    function renderBadge(statusKey) {
+      const m = STATUS_META[statusKey];
+      return `<span class="status-badge ${m.cls}">${m.icon}<span>${m.label}</span></span>`;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    function getVisibleEpisodes() {
+      let list = [...episodes];
+      if (state.simState === 'long') {
+        list = list.map((ep, idx) => idx === 0 ? {
+          ...ep,
+          titre: 'Enquête approfondie sur la souveraineté éditoriale des studios indépendants européens face aux plateformes de distribution audio en 2026',
+          blocage: 'Attente de relecture juridique complète du contrat de coproduction internationale et validation des extraits sonores d’archives.'
+        } : ep);
+      }
+      if (state.filterEmission !== 'all') {
+        list = list.filter(e => e.emissionId === state.filterEmission);
+      }
+      if (state.onlyBlocked) {
+        list = list.filter(e => e.blocage.trim().length > 0);
+      }
+      return list;
+    }
+
+    function renderSidebarUser() {
+      const r = ROLES[state.role];
+      document.getElementById('sidebarUserCard').innerHTML = `
+        <div><strong>${r.name}</strong></div>
+        <div style="font-size:13px;color:var(--muted-foreground);">Connectée (simulation)</div>
+        <span class="user-role-pill">${r.label}</span>
+      `;
+      const mobBadge = document.getElementById('mobileRoleBadge');
+      if (mobBadge) mobBadge.textContent = `${r.name} · ${r.label}`;
+    }
+
+    function renderSimStates() {
+      if (state.simState === 'loading') {
+        return `
+          <div aria-busy="true" aria-label="Chargement en cours">
+            <div class="skeleton-grid">
+              <div class="skeleton-box"></div>
+              <div class="skeleton-box"></div>
+              <div class="skeleton-box"></div>
+            </div>
+          </div>`;
+      }
+      if (state.simState === 'error') {
+        return `
+          <div class="error-banner" role="alert">
+            <div>
+              <strong>Impossible de charger les données pour le moment.</strong>
+              <div>Vérifiez votre connexion ou réessayez dans quelques instants. Aucune modification n’a été perdue.</div>
+            </div>
+            <button class="btn" onclick="resetSimNormal()">Réessayer</button>
+          </div>`;
+      }
+      if (state.simState === 'empty') {
+        const canCreate = state.role !== 'diffusion';
+        return `
+          <div class="empty-state">
+            <h2>Aucun élément à afficher</h2>
+            <p style="color:var(--muted-foreground);margin:8px 0 18px;">Aucun épisode ou enregistrement ne correspond à votre sélection actuelle.</p>
+            ${canCreate ? '<button class="btn btn-primary" onclick="openNewEpisodeDrawer()">+ Créer un premier épisode</button>' : ''}
+          </div>`;
+      }
+      return null;
+    }
+
+    window.resetSimNormal = function() {
+      state.simState = 'normal';
+      document.getElementById('stateSelect').value = 'normal';
+      render();
+    };
+
+    function renderEpisodesScreen() {
+      const canCreate = state.role !== 'diffusion';
+      const header = `
+        <div class="page-header">
+          <div>
+            <h1>Épisodes &amp; Pipeline éditorial</h1>
+            <p class="page-subtitle">Suivi des 5 étapes de production et repérage immédiat des points de blocage.</p>
+          </div>
+          ${canCreate ? `<button class="btn btn-primary" onclick="openNewEpisodeDrawer()">+ Nouvel épisode</button>` : ''}
+        </div>
+      `;
+
+      const simBlock = renderSimStates();
+      if (simBlock) return header + simBlock;
+
+      const list = getVisibleEpisodes();
+      const emissionOpts = EMISSIONS.map(e => `<option value="${e.id}" ${state.filterEmission === e.id ? 'selected' : ''}>${e.titre}${e.rentree ? ' (Rentrée)' : ''}</option>`).join('');
+
+      const toolbar = `
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <select class="select" style="width:auto;min-width:220px;" aria-label="Filtrer par émission" onchange="setFilterEmission(this.value)">
+              <option value="all">Toutes les émissions (6)</option>
+              ${emissionOpts}
+            </select>
+            <button class="toggle-btn" aria-pressed="${state.onlyBlocked}" onclick="toggleBlocked()">
+              Bloqués uniquement (${episodes.filter(e => e.blocage).length})
+            </button>
+          </div>
+          <div class="toolbar-group view-toggle-desktop" role="group" aria-label="Mode d'affichage">
+            <button class="toggle-btn" aria-pressed="${state.viewMode === 'kanban'}" onclick="setViewMode('kanban')">Vue Kanban</button>
+            <button class="toggle-btn" aria-pressed="${state.viewMode === 'list'}" onclick="setViewMode('list')">Vue Liste</button>
+          </div>
+        </div>
+      `;
+
+      const mobilePills = `
+        <div class="mobile-status-pills" role="group" aria-label="Filtrer par statut sur mobile">
+          <button class="pill-filter" aria-pressed="${state.mobileStatusFilter === 'all'}" onclick="setMobileStatusFilter('all')">
+            Tous (${list.length})
+          </button>
+          ${STATUS_ORDER.map(st => {
+            const c = list.filter(e => e.statut === st).length;
+            return `<button class="pill-filter" aria-pressed="${state.mobileStatusFilter === st}" onclick="setMobileStatusFilter('${st}')">${STATUS_META[st].label} (${c})</button>`;
+          }).join('')}
+        </div>
+      `;
+
+      const roleHint = state.role === 'diffusion' ? `
+        <div class="info-banner">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex-shrink:0;margin-top:2px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <div><strong>Périmètre Diffusion :</strong> vous pouvez publier les épisodes au statut <em>Monté</em> vers <em>Publié</em>. Les étapes éditoriales en amont sont verrouillées en lecture seule.</div>
+        </div>
+      ` : '';
+
+      if (list.length === 0) {
+        return header + toolbar + mobilePills + roleHint + `
+          <div class="empty-state">
+            <h2>Aucun épisode trouvé</h2>
+            <p style="color:var(--muted-foreground);">Essayez de réinitialiser les filtres pour afficher l’ensemble du pipeline.</p>
+          </div>`;
+      }
+
+      if (isFoldDualPane()) {
+        const selectedEp = list.find(e => e.id === state.selectedEpisodeId) || list[0];
+        state.selectedEpisodeId = selectedEp.id;
+        const isDiff = state.role === 'diffusion';
+        const canAdvanceToPublie = isDiff && selectedEp.statut === 'monte';
+        const lockAll = isDiff && !canAdvanceToPublie;
+
+        const leftCards = list.map(ep => `
+          <button class="episode-card ${ep.blocage ? 'is-blocked' : ''}" style="margin-bottom:10px;${ep.id === selectedEp.id ? 'border-color:var(--primary);background:#FDF2F0;' : ''}" onclick="selectFoldEpisode('${ep.id}')">
+            <div class="episode-meta"><span>${getEmissionName(ep.emissionId)}</span><span class="tabular">#${String(ep.numero).padStart(2, '0')}</span></div>
+            <div class="episode-title">${ep.titre}</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              ${renderBadge(ep.statut)}
+              ${ep.blocage ? '<span class="status-badge status-bloque">Bloqué</span>' : ''}
+            </div>
+          </button>
+        `).join('');
+
+        const stepperHtml = STATUS_ORDER.map((st, idx) => {
+          const disabled = isDiff && !(selectedEp.statut === 'monte' && ['monte', 'publie'].includes(st));
+          const active = selectedEp.statut === st;
+          return `
+            <button type="button" class="step-btn" role="radio" aria-checked="${active}" ${disabled ? 'disabled' : ''} onclick="updateFoldEpisodeStatus('${selectedEp.id}', '${st}')">
+              <span style="display:flex;align-items:center;gap:8px;">
+                <span class="tabular" style="font-size:12px;color:var(--muted-foreground);font-weight:700;">0${idx + 1}</span>
+                ${renderBadge(st)}
+              </span>
+              <span style="font-size:12px;color:var(--muted-foreground);">${active ? 'Actuel' : ''}</span>
+            </button>
+          `;
+        }).join('');
+
+        return header + toolbar + roleHint + `
+          <div class="fold-hinge-note">Disposition Dual-Pane · Charnière centrale protégée (24 px)</div>
+          <div class="fold-dual-pane">
+            <div class="fold-pane">${leftCards}</div>
+            <div class="fold-pane card-panel" style="position:sticky;top:12px;">
+              <div style="font-size:13px;color:var(--muted-foreground);font-weight:600;">${getEmissionName(selectedEp.emissionId)} · #${String(selectedEp.numero).padStart(2, '0')}</div>
+              <h2 style="margin:4px 0 12px;">${selectedEp.titre}</h2>
+              <div class="field">
+                <label>Pipeline (changement direct)</label>
+                <div class="stepper-list" role="radiogroup">${stepperHtml}</div>
+                ${lockAll ? '<small style="color:var(--muted-foreground);margin-top:6px;">Diffusion : seul Monté → Publié est autorisé.</small>' : ''}
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label for="foldBlocker">Note de blocage</label>
+                <textarea id="foldBlocker" class="textarea" ${isDiff ? 'disabled' : ''} onchange="updateFoldBlocker('${selectedEp.id}', this.value)">${selectedEp.blocage}</textarea>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (state.viewMode === 'kanban') {
+        const isMobile = window.innerWidth < 768;
+        const visibleCols = isMobile && state.mobileStatusFilter !== 'all' ? [state.mobileStatusFilter] : STATUS_ORDER;
+
+        const cols = visibleCols.map(st => {
+          const items = list.filter(e => e.statut === st);
+          const cards = items.map(ep => `
+            <button class="episode-card ${ep.blocage ? 'is-blocked' : ''}" onclick="openEpisodeDrawer('${ep.id}')">
+              <div class="episode-meta">
+                <span>${getEmissionName(ep.emissionId)}</span>
+                <span class="tabular">#${String(ep.numero).padStart(2, '0')}</span>
+              </div>
+              <div class="episode-title">${ep.titre}</div>
+              ${ep.blocage ? `
+                <div class="blocker-box">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink:0;margin-top:2px;" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                  <span><strong>Bloqué :</strong> ${ep.blocage}</span>
+                </div>` : ''}
+              <div class="episode-footer">
+                <span>${ep.invites.length ? ep.invites.join(', ') : 'Aucun invité'}</span>
+                <span class="tabular">${ep.dateCible}</span>
+              </div>
+            </button>
+          `).join('');
+
+          return `
+            <section class="kanban-col" aria-label="Colonne ${STATUS_META[st].label}">
+              <div class="kanban-col-head">
+                ${renderBadge(st)}
+                <span class="col-count tabular">${items.length}</span>
+              </div>
+              ${cards || '<div style="font-size:14px;color:var(--muted-foreground);padding:8px 4px;">Aucun épisode</div>'}
+            </section>
+          `;
+        }).join('');
+        return header + toolbar + mobilePills + roleHint + `<div class="kanban-board">${cols}</div>`;
+      }
+
+      const rows = list.map(ep => `
+        <tr class="clickable-row" onclick="openEpisodeDrawer('${ep.id}')">
+          <td class="tabular">#${String(ep.numero).padStart(2, '0')}</td>
+          <td><strong>${ep.titre}</strong><div style="font-size:13px;color:var(--muted-foreground);">${getEmissionName(ep.emissionId)}</div></td>
+          <td>${renderBadge(ep.statut)}</td>
+          <td>${ep.invites.join(', ') || '—'}</td>
+          <td class="tabular">${ep.dateCible}</td>
+          <td>${ep.blocage ? `<span class="status-badge status-bloque">Bloqué</span>` : 'Fluide'}</td>
+        </tr>
+      `).join('');
+
+      return header + toolbar + roleHint + `
+        <div class="card-panel table-wrap">
+          <table>
+            <thead>
+              <tr><th>N°</th><th>Épisode</th><th>Statut</th><th>Invité(s)</th><th>Date cible</th><th>État</th></tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderGuestsScreen() {
+      const canEdit = state.role !== 'diffusion';
+      const header = `
+        <div class="page-header">
+          <div>
+            <h1>Annuaire Invités</h1>
+            <p class="page-subtitle">Fiche unique anti-doublon, coordonnées de contact et historique complet des épisodes.</p>
+          </div>
+          ${canEdit ? `<button class="btn btn-primary" onclick="showToast('Formulaire Nouvel invité prêt pour la Phase Next.js')">+ Nouvel invité</button>` : ''}
+        </div>
+      `;
+
+      const simBlock = renderSimStates();
+      if (simBlock) return header + simBlock;
+
+      if (state.role === 'diffusion') {
+        const publicRows = guests.map(g => {
+          const hist = episodes.filter(e => e.invites.includes(g.nom));
+          return `<tr><td><strong>${g.nom}</strong></td><td>${g.org}</td><td>${hist.map(h => `${getEmissionName(h.emissionId)} #${h.numero}`).join(', ') || '—'}</td></tr>`;
+        }).join('');
+        return header + `
+          <div class="info-banner">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex-shrink:0;margin-top:2px;"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <div><strong>Protection des données personnelles (RLS) :</strong> en tant que rôle <em>Diffusion</em>, les coordonnées privées (e-mail, téléphone, notes éditoriales) sont masquées. Seuls les noms publics pour les crédits de publication restent visibles.</div>
+          </div>
+          <div class="card-panel table-wrap">
+            <table>
+              <thead><tr><th>Nom public</th><th>Organisation</th><th>Épisodes associés</th></tr></thead>
+              <tbody>${publicRows}</tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      const filtered = guests.filter(g => (g.nom + g.org).toLowerCase().includes(state.searchGuest.toLowerCase()));
+      const selected = filtered.find(g => g.id === state.selectedGuestId) || filtered[0];
+
+      const listHtml = filtered.map(g => `
+        <button class="guest-item" aria-selected="${selected && selected.id === g.id}" onclick="selectGuest('${g.id}')">
+          <div class="avatar-monogram" aria-hidden="true">${g.initials}</div>
+          <div style="min-width:0;">
+            <div style="font-weight:700;">${g.nom}</div>
+            <div style="font-size:14px;color:var(--muted-foreground);">${g.org}</div>
+          </div>
+        </button>
+      `).join('');
+
+      let detailHtml = '<div class="empty-state"><p>Aucun invité ne correspond à votre recherche.</p></div>';
+      if (selected) {
+        const hist = episodes.filter(e => e.invites.includes(selected.nom));
+        const histRows = hist.map(ep => `
+          <tr>
+            <td><strong>${ep.titre}</strong><div style="font-size:13px;color:var(--muted-foreground);">${getEmissionName(ep.emissionId)} · #${String(ep.numero).padStart(2, '0')}</div></td>
+            <td>${renderBadge(ep.statut)}</td>
+            <td class="tabular">${ep.dateCible}</td>
+          </tr>
+        `).join('');
+
+        const histCards = hist.map(ep => `
+          <div class="history-card-item">
+            <div style="font-weight:600;font-size:14px;line-height:1.35;">${ep.titre}</div>
+            <div style="font-size:13px;color:var(--muted-foreground);">${getEmissionName(ep.emissionId)} · #${String(ep.numero).padStart(2, '0')}</div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              ${renderBadge(ep.statut)}
+              <span class="tabular" style="font-size:13px;color:var(--muted-foreground);">${ep.dateCible}</span>
+            </div>
+          </div>
+        `).join('');
+
+        const historyBlock = isFoldDualPane()
+          ? (histCards || '<p style="color:var(--muted-foreground);font-size:14px;">Aucune participation enregistrée.</p>')
+          : `<div class="table-wrap"><table><thead><tr><th>Épisode</th><th>Statut</th><th>Date cible</th></tr></thead><tbody>${histRows || '<tr><td colspan="3">Aucune participation enregistrée.</td></tr>'}</tbody></table></div>`;
+
+        detailHtml = `
+          <button class="btn mobile-back-btn" onclick="closeMobileGuestDetail()">← Retour à l'annuaire</button>
+          <div class="card-panel">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px;">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <div class="avatar-monogram" style="width:48px;height:48px;background:var(--primary);color:#FFF;border-color:var(--primary);" aria-hidden="true">${selected.initials}</div>
+                <div>
+                  <h2>${selected.nom}</h2>
+                  <div style="color:var(--muted-foreground);">${selected.org}</div>
+                </div>
+              </div>
+              <span class="user-role-pill">${selected.canal}</span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;background:var(--muted);padding:14px;border-radius:var(--radius-sm);margin-bottom:18px;">
+              <div><div style="font-size:13px;color:var(--muted-foreground);">E-mail (sensible)</div><strong style="word-break:break-word;">${selected.email}</strong></div>
+              <div><div style="font-size:13px;color:var(--muted-foreground);">Téléphone (sensible)</div><strong class="tabular">${selected.tel}</strong></div>
+            </div>
+            <div style="margin-bottom:20px;">
+              <div style="font-size:14px;font-weight:700;margin-bottom:4px;">Notes éditoriales &amp; contraintes</div>
+              <p style="margin:0;color:var(--muted-foreground);">${selected.notes}</p>
+            </div>
+            <h3 style="font-size:16px;margin:0 0 10px;">Historique de participation (${hist.length})</h3>
+            ${historyBlock}
+          </div>
+        `;
+      }
+
+      const listHidden = state.mobileGuestDetailOpen ? 'is-hidden-mobile' : '';
+      const detailHidden = !state.mobileGuestDetailOpen ? 'is-hidden-mobile' : '';
+
+      const splitClass = isFoldDualPane() ? 'fold-dual-pane' : 'split-grid';
+      return header + `
+        <div class="toolbar">
+          <input class="input" style="max-width:380px;" type="search" placeholder="Rechercher un invité ou une organisation..." value="${state.searchGuest}" oninput="setSearchGuest(this.value)" aria-label="Rechercher un invité" />
+        </div>
+        ${isFoldDualPane() ? '<div class="fold-hinge-note">Annuaire à gauche · Fiche & historique à droite (Dual-Pane)</div>' : ''}
+        <div class="${splitClass}">
+          <div class="guests-list-pane ${listHidden}">${listHtml}</div>
+          <div class="guests-detail-pane ${detailHidden}">${detailHtml}</div>
+        </div>
+      `;
+    }
+
+    function renderDirectionScreen() {
+      const header = `
+        <div class="page-header">
+          <div>
+            <h1>Pilotage Direction</h1>
+            <p class="page-subtitle">Vue d’ensemble immédiate de l’activité éditoriale, des lancements de rentrée et des campagnes sponsors.</p>
+          </div>
+        </div>
+      `;
+
+      const simBlock = renderSimStates();
+      if (simBlock) return header + simBlock;
+
+      const enCours = episodes.filter(e => ['enregistre', 'monte'].includes(e.statut)).length;
+      const aVenir = episodes.filter(e => ['idee', 'invite_confirme'].includes(e.statut)).length;
+      const publies = episodes.filter(e => e.statut === 'publie').length;
+      const bloques = episodes.filter(e => e.blocage.trim().length > 0).length;
+
+      const total = episodes.length || 1;
+      const segColors = { idee: '#94A3B8', invite_confirme: '#3B82F6', enregistre: '#F59E0B', monte: '#A855F7', publie: '#10B981' };
+      const segments = STATUS_ORDER.map(st => {
+        const count = episodes.filter(e => e.statut === st).length;
+        const pct = Math.round((count / total) * 100);
+        return `<div style="width:${pct}%;background:${segColors[st]};" title="${STATUS_META[st].label} : ${count}"></div>`;
+      }).join('');
+
+      const legend = STATUS_ORDER.map(st => {
+        const count = episodes.filter(e => e.statut === st).length;
+        return `<span>${renderBadge(st)} <strong class="tabular">${count}</strong></span>`;
+      }).join('');
+
+      const sponsorSection = state.role === 'direction' ? `
+        <div class="card-panel" style="margin-top:24px;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
+            <h2>Campagnes Sponsors (Données sensibles Direction)</h2>
+            <span class="status-badge status-publie">Accès autorisé · Direction</span>
+          </div>
+          <div class="table-wrap sponsor-table-desktop">
+            <table>
+              <thead><tr><th>Annonceur</th><th>Campagne</th><th>Périmètre</th><th>Budget</th><th>Période</th><th>Statut</th><th>Épisodes</th></tr></thead>
+              <tbody>
+                ${campaigns.map(c => `
+                  <tr>
+                    <td><strong>${c.annonceur}</strong></td>
+                    <td>${c.campagne}</td>
+                    <td>${c.perimetre}</td>
+                    <td class="tabular"><strong>${c.budget}</strong></td>
+                    <td>${c.periode}</td>
+                    <td>${c.statut}</td>
+                    <td style="font-size:14px;color:var(--muted-foreground);">${c.episodes}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+          <div class="sponsor-cards-mobile">
+            ${campaigns.map(c => `
+              <div class="sponsor-card-item">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+                  <strong>${c.annonceur}</strong>
+                  <strong class="tabular" style="color:var(--primary);">${c.budget}</strong>
+                </div>
+                <div style="font-size:14px;">${c.campagne} · ${c.perimetre}</div>
+                <div style="font-size:13px;color:var(--muted-foreground);">${c.periode} · ${c.statut}</div>
+                <div style="font-size:13px;color:var(--muted-foreground);">Épisodes : ${c.episodes}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      ` : `
+        <div class="card-panel" style="margin-top:24px;background:var(--muted);">
+          <h2>Campagnes Sponsors — Accès restreint (RLS)</h2>
+          <p style="color:var(--muted-foreground);margin:8px 0 0;">Les données financières et contractuelles des annonceurs sont strictement réservées au rôle <strong>Direction</strong> (Camille Vasseur). Aucune donnée sponsor n’est chargée pour le rôle <em>${ROLES[state.role].label}</em>.</p>
+        </div>
+      `;
+
+      if (isFoldDualPane()) {
+        const blockedList = episodes.filter(e => e.blocage.trim().length > 0);
+        const blockedCards = blockedList.map(ep => `
+          <button class="blocker-action-card" onclick="openFoldBlockedEpisode('${ep.id}')">
+            <div style="display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:700;">
+              <span>${getEmissionName(ep.emissionId)} · #${String(ep.numero).padStart(2, '0')}</span>
+              <span>Ouvrir →</span>
+            </div>
+            <div style="font-weight:700;font-size:14px;color:var(--foreground);">${ep.titre}</div>
+            <div style="font-size:13px;">${ep.blocage}</div>
+          </button>
+        `).join('');
+
+        const rentreeItems = EMISSIONS.filter(e => e.rentree).map(em => {
+          const ep = episodes.find(x => x.emissionId === em.id);
+          return `
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--border);">
+              <div>
+                <div style="font-weight:600;font-size:14px;">${em.titre}</div>
+                <div style="font-size:12px;color:var(--muted-foreground);">${em.type === 'original' ? 'Original' : 'Podcast de marque'}</div>
+              </div>
+              ${ep ? renderBadge(ep.statut) : '<span style="font-size:12px;color:var(--muted-foreground);">À planifier</span>'}
+            </div>
+          `;
+        }).join('');
+
+        const foldSponsorBlock = state.role === 'direction' ? `
+          <div class="card-panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+              <h2 style="font-size:18px;">Campagnes Sponsors</h2>
+              <span class="status-badge status-publie">Direction</span>
+            </div>
+            <div style="background:var(--muted);border-radius:var(--radius-sm);padding:10px 12px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:13px;color:var(--muted-foreground);font-weight:600;">Total engagé (3 campagnes)</span>
+              <strong class="tabular" style="font-size:17px;color:var(--primary);">27 500 €</strong>
+            </div>
+            ${campaigns.map(c => `
+              <div class="sponsor-card-item">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+                  <strong>${c.annonceur}</strong>
+                  <strong class="tabular" style="color:var(--primary);">${c.budget}</strong>
+                </div>
+                <div style="font-size:14px;">${c.campagne} · ${c.perimetre}</div>
+                <div style="font-size:13px;color:var(--muted-foreground);">${c.periode} · ${c.statut}</div>
+              </div>
+            `).join('')}
+          </div>
+        ` : sponsorSection;
+
+        return header + `
+          <div class="fold-hinge-note">Pilotage Dual-Pane · Synthèse éditoriale à gauche · Rentrée &amp; Sponsors à droite</div>
+          <div class="fold-dual-pane">
+            <div class="fold-pane">
+              <div class="kpi-grid" style="grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px;">
+                <div class="kpi-card" style="padding:14px;"><div class="kpi-label">En cours</div><div class="kpi-value tabular" style="font-size:26px;">${enCours}</div></div>
+                <div class="kpi-card" style="padding:14px;"><div class="kpi-label">À venir</div><div class="kpi-value tabular" style="font-size:26px;">${aVenir}</div></div>
+                <div class="kpi-card" style="padding:14px;"><div class="kpi-label">Publiés</div><div class="kpi-value tabular" style="font-size:26px;">${publies}</div></div>
+                <button class="kpi-card is-clickable" onclick="goToBlocked()" style="padding:14px;border-color:var(--danger-border);background:var(--danger-bg);">
+                  <div class="kpi-label" style="color:var(--danger-text);">Bloqués</div>
+                  <div class="kpi-value tabular" style="font-size:26px;color:var(--danger-text);">${bloques}</div>
+                </button>
+              </div>
+              <div class="card-panel" style="margin-bottom:14px;">
+                <h2 style="font-size:18px;">Pipeline (${episodes.length} épisodes)</h2>
+                <div class="pipeline-bar" aria-hidden="true">${segments}</div>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;">${legend}</div>
+              </div>
+              <div class="card-panel">
+                <h2 style="font-size:18px;margin-bottom:10px;">Points de blocage à arbitrer (${blockedList.length})</h2>
+                ${blockedCards || '<p style="margin:0;font-size:14px;color:var(--muted-foreground);">Aucun blocage actif sur le studio.</p>'}
+              </div>
+            </div>
+            <div class="fold-pane">
+              <div class="card-panel" style="margin-bottom:14px;">
+                <div style="font-size:12px;font-weight:700;color:var(--primary);margin-bottom:2px;">RENTRÉE ÉDITORIALE</div>
+                <h2 style="font-size:18px;margin-bottom:8px;">3 nouveaux podcasts suivis</h2>
+                ${rentreeItems}
+              </div>
+              ${foldSponsorBlock}
+            </div>
+          </div>
+        `;
+      }
+
+      return header + `
+        <div class="direction-hero">
+          <div>
+            <div style="font-size:13px;font-weight:700;color:var(--primary);margin-bottom:4px;">RENTRÉE ÉDITORIALE · 6 ÉMISSIONS SUIVIES</div>
+            <h2>Cap sur les 3 nouveaux lancements</h2>
+            <p style="margin:4px 0 0;color:var(--muted-foreground);font-size:15px;"><em>Futurs Croisés</em>, <em>Nantes Demain</em> et <em>Ondes Courtes</em> sont intégrés au pipeline commun.</p>
+          </div>
+          <svg width="120" height="44" viewBox="0 0 120 44" fill="none" aria-hidden="true" style="flex-shrink:0;">
+            <rect x="6" y="16" width="6" height="12" rx="3" fill="#E5E0D8"/>
+            <rect x="20" y="8" width="6" height="28" rx="3" fill="#D6D0C6"/>
+            <rect x="34" y="4" width="6" height="36" rx="3" fill="#B8432E"/>
+            <rect x="48" y="12" width="6" height="20" rx="3" fill="#B8432E" opacity="0.7"/>
+            <rect x="62" y="6" width="6" height="32" rx="3" fill="#B8432E"/>
+            <rect x="76" y="14" width="6" height="16" rx="3" fill="#D6D0C6"/>
+            <rect x="90" y="10" width="6" height="24" rx="3" fill="#B8432E" opacity="0.5"/>
+            <rect x="104" y="18" width="6" height="8" rx="3" fill="#E5E0D8"/>
+          </svg>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">En cours (Enreg. / Monté)</div>
+            <div class="kpi-value tabular">${enCours}</div>
+            <div style="font-size:13px;color:var(--muted-foreground);">En fabrication active</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">À venir (Idée / Invité)</div>
+            <div class="kpi-value tabular">${aVenir}</div>
+            <div style="font-size:13px;color:var(--muted-foreground);">Planifiés sur la rentrée</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Épisodes publiés</div>
+            <div class="kpi-value tabular">${publies}</div>
+            <div style="font-size:13px;color:var(--muted-foreground);">En ligne multi-plateformes</div>
+          </div>
+          <button class="kpi-card is-clickable" onclick="goToBlocked()" style="border-color:var(--danger-border);background:var(--danger-bg);">
+            <div class="kpi-label" style="color:var(--danger-text);">Points de blocage</div>
+            <div class="kpi-value tabular" style="color:var(--danger-text);">${bloques}</div>
+            <div style="font-size:13px;color:var(--danger-text);font-weight:600;">Filtrer les blocages →</div>
+          </button>
+        </div>
+
+        <div class="card-panel">
+          <h2>Répartition du pipeline (${episodes.length} épisodes)</h2>
+          <div class="pipeline-bar" aria-hidden="true">${segments}</div>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;">${legend}</div>
+        </div>
+
+        ${sponsorSection}
+      `;
+    }
+
+    window.selectFoldEpisode = function(id) { state.selectedEpisodeId = id; render(); };
+    window.openFoldBlockedEpisode = function(id) { state.tab = 'episodes'; state.selectedEpisodeId = id; render(); };
+    window.updateFoldEpisodeStatus = function(id, st) {
+      const ep = episodes.find(e => e.id === id);
+      if (!ep) return;
+      ep.statut = st;
+      render();
+      showToast(`Épisode #${String(ep.numero).padStart(2, '0')} → ${STATUS_META[st].label}`);
+    };
+    window.updateFoldBlocker = function(id, val) {
+      const ep = episodes.find(e => e.id === id);
+      if (!ep) return;
+      ep.blocage = val.trim();
+      render();
+      showToast('Note de blocage mise à jour.');
+    };
+    window.setFilterEmission = function(val) { state.filterEmission = val; render(); };
+    window.setMobileStatusFilter = function(val) { state.mobileStatusFilter = val; render(); };
+    window.toggleBlocked = function() { state.onlyBlocked = !state.onlyBlocked; render(); };
+    window.setViewMode = function(mode) { state.viewMode = mode; render(); };
+    window.selectGuest = function(id) { state.selectedGuestId = id; state.mobileGuestDetailOpen = true; render(); };
+    window.closeMobileGuestDetail = function() { state.mobileGuestDetailOpen = false; render(); };
+    window.setSearchGuest = function(val) { state.searchGuest = val; render(); };
+    window.goToBlocked = function() { state.tab = 'episodes'; state.onlyBlocked = true; render(); };
+
+    window.selectDraftStatus = function(st) {
+      state.draftStatus = st;
+      document.querySelectorAll('.step-btn').forEach(btn => {
+        btn.setAttribute('aria-checked', btn.dataset.step === st ? 'true' : 'false');
+      });
+    };
+
+    window.openEpisodeDrawer = function(id) {
+      const ep = episodes.find(e => e.id === id);
+      if (!ep) return;
+      state.draftStatus = ep.statut;
+      const isDiff = state.role === 'diffusion';
+      const canAdvanceToPublie = isDiff && ep.statut === 'monte';
+      const lockAll = isDiff && !canAdvanceToPublie;
+
+      const stepperHtml = STATUS_ORDER.map((st, idx) => {
+        const disabled = isDiff && !(ep.statut === 'monte' && ['monte', 'publie'].includes(st));
+        const active = ep.statut === st;
+        return `
+          <button type="button" class="step-btn" data-step="${st}" role="radio" aria-checked="${active}" ${disabled ? 'disabled' : ''} onclick="selectDraftStatus('${st}')">
+            <span style="display:flex;align-items:center;gap:10px;">
+              <span class="tabular" style="font-size:13px;color:var(--muted-foreground);font-weight:700;">0${idx + 1}</span>
+              ${renderBadge(st)}
+            </span>
+            <span style="font-size:13px;color:var(--muted-foreground);">${active ? 'Actuel' : ''}</span>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('drawerContent').innerHTML = `
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="drawer-head">
+          <div>
+            <div style="font-size:13px;color:var(--muted-foreground);font-weight:600;">${getEmissionName(ep.emissionId)} · Épisode #${String(ep.numero).padStart(2, '0')}</div>
+            <h2 id="drawerTitle" style="margin-top:4px;">${ep.titre}</h2>
+          </div>
+          <button class="btn" onclick="closeDrawer()" aria-label="Fermer le panneau">Fermer</button>
+        </div>
+        <div>
+          <div class="field">
+            <label>Faire évoluer le statut dans le pipeline</label>
+            <div class="stepper-list" role="radiogroup" aria-label="Statut de l'épisode">${stepperHtml}</div>
+            ${lockAll ? '<small style="color:var(--muted-foreground);margin-top:6px;">Le rôle Diffusion ne peut modifier que les épisodes prêts (Monté → Publié).</small>' : ''}
+          </div>
+          <div class="field">
+            <label for="drawerBlocker">Note de blocage (laisser vide si fluide)</label>
+            <textarea id="drawerBlocker" class="textarea" ${isDiff ? 'disabled' : ''} placeholder="Ex. Attente confirmation invité ou validation audio...">${ep.blocage}</textarea>
+          </div>
+          <div class="drawer-actions">
+            <button class="btn btn-primary" style="flex:1;" ${lockAll ? 'disabled' : ''} onclick="saveEpisode('${ep.id}')">Enregistrer</button>
+            <button class="btn" onclick="closeDrawer()">Annuler</button>
+          </div>
+        </div>
+      `;
+      document.getElementById('drawerOverlay').classList.add('open');
+    };
+
+    window.saveEpisode = function(id) {
+      const ep = episodes.find(e => e.id === id);
+      if (!ep) return;
+      if (state.draftStatus) ep.statut = state.draftStatus;
+      if (state.role !== 'diffusion') {
+        ep.blocage = document.getElementById('drawerBlocker').value.trim();
+      }
+      closeDrawer();
+      render();
+      showToast(`Épisode #${String(ep.numero).padStart(2, '0')} mis à jour (${STATUS_META[ep.statut].label}).`);
+    };
+
+    window.openNewEpisodeDrawer = function() {
+      const emOpts = EMISSIONS.map(e => `<option value="${e.id}">${e.titre}</option>`).join('');
+      document.getElementById('drawerContent').innerHTML = `
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="drawer-head">
+          <h2 id="drawerTitle">Nouvel épisode</h2>
+          <button class="btn" onclick="closeDrawer()">Fermer</button>
+        </div>
+        <div class="field"><label for="newEm">Émission</label><select id="newEm" class="select">${emOpts}</select></div>
+        <div class="field"><label for="newNum">Numéro d'épisode</label><input id="newNum" class="input" type="number" min="1" value="15" /></div>
+        <div class="field"><label for="newTitle">Titre provisoire</label><input id="newTitle" class="input" type="text" placeholder="Ex. Le futur du reportage audio..." /></div>
+        <div class="drawer-actions">
+          <button class="btn btn-primary" style="flex:1;" onclick="createEpisode()">Créer au statut Idée</button>
+          <button class="btn" onclick="closeDrawer()">Annuler</button>
+        </div>
+      `;
+      document.getElementById('drawerOverlay').classList.add('open');
+    };
+
+    window.createEpisode = function() {
+      const title = document.getElementById('newTitle').value.trim();
+      if (!title) { showToast('Veuillez saisir un titre.'); return; }
+      episodes.unshift({
+        id: 'ep' + Date.now(),
+        emissionId: document.getElementById('newEm').value,
+        numero: Number(document.getElementById('newNum').value) || 1,
+        titre: title,
+        statut: 'idee',
+        dateCible: '02 oct. 2026',
+        invites: [],
+        blocage: ''
+      });
+      closeDrawer();
+      render();
+      showToast('Nouvel épisode créé au statut Idée.');
+    };
+
+    window.closeDrawer = function() {
+      document.getElementById('drawerOverlay').classList.remove('open');
+    };
+
+    function render() {
+      document.querySelectorAll('[data-tab]').forEach(btn => {
+        btn.setAttribute('aria-current', btn.dataset.tab === state.tab ? 'page' : 'false');
+      });
+      renderSidebarUser();
+      const main = document.getElementById('mainContent');
+      if (state.tab === 'episodes') main.innerHTML = renderEpisodesScreen();
+      else if (state.tab === 'invites') main.innerHTML = renderGuestsScreen();
+      else main.innerHTML = renderDirectionScreen();
+    }
+
+    document.querySelectorAll('[data-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.tab = btn.dataset.tab;
+        state.mobileGuestDetailOpen = false;
+        render();
+      });
+    });
+
+    document.getElementById('mockupToggleBtn').addEventListener('click', () => {
+      const controls = document.getElementById('mockupControls');
+      const expanded = controls.classList.toggle('open');
+      document.getElementById('mockupToggleBtn').setAttribute('aria-expanded', String(expanded));
+    });
+
+    document.getElementById('roleSelect').addEventListener('change', e => {
+      state.role = e.target.value;
+      state.mobileGuestDetailOpen = false;
+      render();
+      showToast(`Rôle simulé : ${ROLES[state.role].label}`);
+    });
+
+    document.getElementById('stateSelect').addEventListener('change', e => {
+      state.simState = e.target.value;
+      render();
+    });
+
+    document.getElementById('deviceSelect').addEventListener('change', e => {
+      state.deviceMode = e.target.value;
+      document.body.classList.remove('is-fold-closed', 'is-fold-open');
+      if (state.deviceMode === 'fold-closed') document.body.classList.add('is-fold-closed');
+      if (state.deviceMode === 'fold-open') document.body.classList.add('is-fold-open');
+      state.mobileGuestDetailOpen = false;
+      render();
+    });
+
+    document.getElementById('drawerOverlay').addEventListener('click', e => {
+      if (e.target.id === 'drawerOverlay') closeDrawer();
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeDrawer();
+    });
+
+    window.addEventListener('resize', () => {
+      if (state.tab === 'episodes') render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
