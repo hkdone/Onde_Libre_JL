@@ -4,6 +4,19 @@ Toutes les évolutions notables du projet **Onde Libre Studio** sont consignées
 
 Le format suit les principes de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [0.3.0] - 2026-12-15 — Jalon 2 : Design System, Maquettes & Application Next.js (`C9`, `C10`, `C13`)
+
+### Ajouté
+- **Conception UX & Design System** : `docs/ux-conception.md` (3 personas, 3 User Flows Mermaid avec cas d'erreur, wireframes mobile-first), `docs/DESIGN.md` (palette 60/30/10, tokens TweakCN, 5 statuts WCAG AA icône + libellé, règles mobile/tablette/pliants), et `docs/maquettes/note-relais.md`.
+- **Maquette interactive v2** (`docs/maquettes/index.html`) : simulation des 3 rôles, états limites (vide, chargement, erreur, textes longs), responsive Desktop / Tablette / Mobile (*Bottom Nav* + *Bottom Sheet*) et support **Smartphones Pliants** (Galaxy Z Fold 6 / iPhone pliant — mode *Dual-Pane* + W3C `viewport-segments`).
+- **Application Next.js (App Router + TypeScript + Tailwind v4)** connectée à Supabase (`src/`) :
+  - `/login` (Supabase Auth), `/episodes` (Kanban 5 colonnes / Liste, filtres, création anti-doublon `23505`, stepper 5 étapes + blocages persistés en base), `/invites` (annuaire maître-détail + historique N:N), `/pilotage` (KPIs live, lancements rentrée, Campagnes Sponsors réservées à `direction`).
+- **Données de démo & Preuves** : `supabase/seed.sql` idempotent + 5 captures archivées dans `docs/preuves/` + `docs/jalon-2-guide-presentation.md` + `Q1` complétée dans `docs/dossier-rncp-brouillon.md`.
+
+### Modifié
+- `.env.example` : alignement sur `NEXT_PUBLIC_SUPABASE_URL` et `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
+- `docs/journal-de-bord.md` & `docs/preuves/README.md` : validation de l'Étape 3 / Jalon 2.
+
 ## [0.1.0] - 2026-11-24 — Jalon 1 : Cadrage technique & documentation initiale (`C14`)
 
 ### Ajouté

@@ -11,8 +11,8 @@
 |---|---|---|---|---|---|
 | **1. Cadrage & Architecture** | Poser le périmètre, les tables prévues, les rôles et la note pour Camille **sans coder** | `C14` | [GEMINI.md](file:///c:/Users/jeanv/Desktop/Formation%20Cube/GEMINI.md), [architecture.md](file:///c:/Users/jeanv/Desktop/Formation%20Cube/docs/architecture.md), [note-cadrage-direction.md](file:///c:/Users/jeanv/Desktop/Formation%20Cube/docs/note-cadrage-direction.md) | **Jalon 1** | ✅ Terminé |
 | **2. Base de données & RLS** | Créer les 10 tables dans Supabase avec contraintes anti-doublons et sécurité ligne par ligne | `C10`, `C13` | Migrations SQL dans `supabase/migrations/`, schéma actif, RLS sur 100 % des tables, captures preuves | — | ✅ Terminé |
-| **3. Design System & App Web** | Concevoir les écrans (WCAG AA) et connecter l'app (≥ 3 écrans + pipeline 5 statuts) | `C9` | `DESIGN.md`, tokens TweakCN, application connectée (Épisodes, Invités, Direction) | **Jalon 2** | 🔄 En cours — Maquettage prêt |
-| **4. Authentification & Rôles** | Activer les comptes et prouver par test qu'un rôle non autorisé est bloqué en base | `C13`, `C9` | Supabase Auth (`profiles` + trigger), 3 rôles actifs, test à 2 comptes (`diffusion` bloqué sur sponsors) | **Jalon 3** | ⬜ À venir |
+| **3. Design System & App Web** | Concevoir les écrans (WCAG AA) et connecter l'app (≥ 3 écrans + pipeline 5 statuts) | `C9` | `DESIGN.md`, tokens TweakCN, application connectée (Épisodes, Invités, Direction) | **Jalon 2** | ✅ Terminé |
+| **4. Authentification & Rôles** | Activer les comptes et prouver par test qu'un rôle non autorisé est bloqué en base | `C13`, `C9` | Supabase Auth (`profiles` + trigger), 3 rôles actifs, test à 2 comptes (`diffusion` bloqué sur sponsors) | **Jalon 3** | 🟡 Prête à démarrer |
 | **5. Intégration API / MCP** | Rapatrier des données externes (RSS, Spotify ou Ausha) et gérer les 3 cas d'erreur | `C11`, `C12` | Route serveur / Edge Function sécurisée, gestion indisponible / vide / invalide + cache, justification écrite | — | ⬜ À venir |
 | **6. Production, Doc & Dossier** | Déployer sur Vercel via GitHub, finaliser les guides et boucler le dossier écrit RNCP | `C14` | Repo GitHub + `CHANGELOG.md`, app en ligne, guide d'usage + dépannage, PDF ≤ 20 p. (J-5 + 100 % `learning.cube.fr`) | — | ⬜ À venir |
 
@@ -79,7 +79,7 @@ Le **RLS (Row Level Security)** s'applique table par table directement dans Post
   - *Ajout positif 2* : placement des fonctions `SECURITY DEFINER` (`handle_new_user`, `current_user_role`, `set_updated_at`) dans un schéma `private` non exposé par la Data API, avec `SET search_path = ''`, afin d'éviter toute exposition RPC publique.
   - *Note `get_advisors`* : 0 alerte de sécurité sur nos 10 tables/fonctions (seul `public.rls_auto_enable()` natif de l'option dashboard apparaît en `WARN`) ; 1 `WARN` perf sur `episodes` dû aux deux politiques `UPDATE` distinctes (`production`/`direction` vs `diffusion`), conservé volontairement pour isoler le passage `monte` → `publie`.
 
-### Étape 3 — Design System & Application Web (Jalon 2) — 🔄 En cours (Phase 3A terminée)
+### Étape 3 — Design System & Application Web (Jalon 2) — ✅ Terminée
 - **Stack validée** : **Next.js (App Router + Tailwind CSS)** avec tokens **TweakCN**.
 - **Phase 3A — Conception UX, Design System & Maquettage (complétée)** :
   - [x] Créer la branche `Etape_3` depuis `Etape_2`.
@@ -91,8 +91,8 @@ Le **RLS (Row Level Security)** s'applique table par table directement dans Post
   - [x] Initialiser l'application Next.js (App Router + TypeScript + Tailwind v4) + installer `@supabase/supabase-js` et `@supabase/ssr` + `.env.local` (hors Git).
   - [x] Injecter un jeu de données de démonstration idempotent (`supabase/seed.sql` : 6 émissions, 9 épisodes, 4 invités, 3 campagnes sponsors).
   - [x] Développer les 3 écrans connectés ([episodes/page.tsx](file:///c:/Users/jeanv/Desktop/Formation%20Cube/src/app/episodes/page.tsx), [invites/page.tsx](file:///c:/Users/jeanv/Desktop/Formation%20Cube/src/app/invites/page.tsx), [pilotage/page.tsx](file:///c:/Users/jeanv/Desktop/Formation%20Cube/src/app/pilotage/page.tsx)) + page `/login`.
-  - [ ] Archiver les captures *Maquettes vs Écrans livrés* dans `docs/preuves/` et compléter `Q1` dans [dossier-rncp-brouillon.md](file:///c:/Users/jeanv/Desktop/Formation%20Cube/docs/dossier-rncp-brouillon.md).
-- **Journal d'exécution & écarts maquette/livré** : *(à compléter à l'issue de la Phase 3B)*.
+  - [x] Archiver les captures *Maquettes vs Écrans livrés* dans `docs/preuves/` (`E3-C9-maquette-pipeline.png`, `E3-C9-maquette-responsive-fold.png`, `E3-C9-app-pipeline.png`, `E3-C9-app-invites.png`, `E3-C9-app-pilotage.png`) et compléter `Q1` dans [dossier-rncp-brouillon.md](file:///c:/Users/jeanv/Desktop/Formation%20Cube/docs/dossier-rncp-brouillon.md).
+- **Journal d'exécution & écarts maquette/livré** : (1) sélecteur de rôle simulé remplacé par l'authentification réelle Supabase Auth (`/login`) + blocage `en_attente` ; (2) données statiques remplacées par requêtes PostgreSQL avec gestion réelle `23505`/RLS ; (3) bandeau simulation retiré au profit des media queries CSS natives (mobile, tablette, pliants `viewport-segments`). Guide de soutenance rédigé dans [jalon-2-guide-presentation.md](file:///c:/Users/jeanv/Desktop/Formation%20Cube/docs/jalon-2-guide-presentation.md).
 
 ### Étape 4 — Authentification & Rôles (Jalon 3) — ⬜ À venir
 - **Attendus** : Supabase Auth par email + mot de passe, aiguillage post-connexion selon `role` et `statut`, test à 2 comptes dans 2 fenêtres prouvant que `diffusion` est bloqué sur `campagnes_sponsors` (erreur RLS / 0 ligne).
