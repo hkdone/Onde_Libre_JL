@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { AlertTriangle, Info, Plus } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import { useIsFoldDualPane } from "@/lib/useFoldable";
 import {
   Emission,
   Episode,
@@ -28,6 +29,7 @@ export function EpisodesClient({
   initialOnlyBlocked = false,
 }: EpisodesClientProps) {
   const supabase = createClient();
+  const isFoldDualPane = useIsFoldDualPane();
 
   const [episodes, setEpisodes] = useState<Episode[]>(initialEpisodes);
   const [filterEmission, setFilterEmission] = useState<string>("all");
@@ -35,6 +37,13 @@ export function EpisodesClient({
   const [viewMode, setViewMode] = useState<"kanban" | "list">("kanban");
   const [mobileStatus, setMobileStatus] = useState<EpisodeStatus | "all">(
     "all"
+  );
+
+  const [foldSelectedId, setFoldSelectedId] = useState<string>(
+    initialEpisodes[0]?.id ?? ""
+  );
+  const [foldBlockerDraft, setFoldBlockerDraft] = useState<string>(
+    initialEpisodes[0]?.notes_blocage ?? ""
   );
 
   const [selectedEpisode, setSelectedEpisode] = useState<Episode | null>(null);
@@ -174,6 +183,77 @@ export function EpisodesClient({
   };
 
   const isDiff = role === "diffusion";
+
+  const foldSelectedEp =
+    visibleEpisodes.find((e) => e.id === foldSelectedId) ??
+    visibleEpisodes[0] ??
+    null;
+
+  const selectFoldEpisode = (ep: Episode) => {
+    setFoldSelectedId(ep.id);
+    setFoldBlockerDraft(ep.notes_blocage ?? "");
+    setErrorMsg(null);
+  };
+
+  const handleFoldStatusUpdate = async (
+    ep: Episode,
+    nextStatus: EpisodeStatus
+  ) => {
+    if (isDiff && !(ep.statut === "monte" && nextStatus === "publie")) {
+      return;
+    }
+    if (ep.statut === nextStatus) return;
+
+    setLoading(true);
+    setErrorMsg(null);
+
+    const { error } = await supabase
+      .from("episodes")
+      .update({ statut: nextStatus })
+      .eq("id", ep.id);
+
+    setLoading(false);
+    if (error) {
+      setErrorMsg(
+        "Modification refusée ou impossible pour votre rôle sur cet épisode."
+      );
+      return;
+    }
+
+    await refreshEpisodes();
+    showToast(
+      `Épisode #${String(ep.numero_episode).padStart(2, "0")} mis à jour (${
+        STATUS_META[nextStatus].label
+      }).`
+    );
+  };
+
+  const handleFoldBlockerSave = async (ep: Episode) => {
+    if (isDiff) return;
+    setLoading(true);
+    setErrorMsg(null);
+
+    const { error } = await supabase
+      .from("episodes")
+      .update({ notes_blocage: foldBlockerDraft.trim() || null })
+      .eq("id", ep.id);
+
+    setLoading(false);
+    if (error) {
+      setErrorMsg(
+        "Impossible d'enregistrer la note de blocage pour votre rôle."
+      );
+      return;
+    }
+
+    await refreshEpisodes();
+    showToast(
+      `Note de blocage mise à jour pour #${String(ep.numero_episode).padStart(
+        2,
+        "0"
+      )}.`
+    );
+  };
 
   return (
     <>
@@ -327,6 +407,169 @@ export function EpisodesClient({
             </button>
           )}
         </div>
+      ) : isFoldDualPane && foldSelectedEp ? (
+        <>
+          <div className="fold-hinge-note">
+            Disposition Dual-Pane · Charnière centrale protégée (24 px)
+          </div>
+          <div className="fold-dual-pane">
+            <div className="fold-pane">
+              {visibleEpisodes.map((ep) => {
+                const hasBlock = Boolean(ep.notes_blocage?.trim());
+                const isSelected = ep.id === foldSelectedEp.id;
+                return (
+                  <button
+                    key={ep.id}
+                    type="button"
+                    className={`episode-card ${hasBlock ? "is-blocked" : ""}`}
+                    style={{
+                      marginBottom: 10,
+                      ...(isSelected
+                        ? {
+                            borderColor: "var(--primary)",
+                            background: "#fdf2f0",
+                          }
+                        : {}),
+                    }}
+                    onClick={() => selectFoldEpisode(ep)}
+                  >
+                    <div className="episode-meta">
+                      <span>{ep.emission?.titre ?? "Émission"}</span>
+                      <span className="tabular">
+                        #{String(ep.numero_episode).padStart(2, "0")}
+                      </span>
+                    </div>
+                    <div className="episode-title">{ep.titre}</div>
+                    <div
+                      style={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                        gap: 6,
+                        flexWrap: "wrap",
+                      }}
+                    >
+                      <StatusBadge status={ep.statut} />
+                      {hasBlock && (
+                        <span className="status-badge status-bloque">
+                          Bloqué
+                        </span>
+                      )}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div
+              className="fold-pane card-panel"
+              style={{ position: "sticky", top: 68 }}
+            >
+              <div
+                style={{
+                  fontSize: 13,
+                  color: "var(--muted-foreground)",
+                  fontWeight: 600,
+                }}
+              >
+                {foldSelectedEp.emission?.titre ?? "Émission"} · #
+                {String(foldSelectedEp.numero_episode).padStart(2, "0")}
+              </div>
+              <h2 style={{ margin: "4px 0 12px" }}>{foldSelectedEp.titre}</h2>
+
+              <div className="field">
+                <label>Pipeline (changement direct)</label>
+                <div
+                  className="stepper-list"
+                  role="radiogroup"
+                  aria-label="Statut de l'épisode"
+                >
+                  {STATUS_ORDER.map((st, idx) => {
+                    const disabled =
+                      loading ||
+                      (isDiff &&
+                        !(
+                          foldSelectedEp.statut === "monte" &&
+                          (st === "monte" || st === "publie")
+                        ));
+                    const checked = foldSelectedEp.statut === st;
+                    return (
+                      <button
+                        key={st}
+                        type="button"
+                        className="step-btn"
+                        role="radio"
+                        aria-checked={checked}
+                        disabled={disabled}
+                        onClick={() =>
+                          handleFoldStatusUpdate(foldSelectedEp, st)
+                        }
+                      >
+                        <span
+                          style={{
+                            display: "flex",
+                            alignItems: "center",
+                            gap: 8,
+                          }}
+                        >
+                          <span
+                            className="tabular"
+                            style={{
+                              fontSize: 12,
+                              color: "var(--muted-foreground)",
+                              fontWeight: 700,
+                            }}
+                          >
+                            0{idx + 1}
+                          </span>
+                          <StatusBadge status={st} />
+                        </span>
+                        <span
+                          style={{
+                            fontSize: 12,
+                            color: "var(--muted-foreground)",
+                          }}
+                        >
+                          {checked ? "Actuel" : ""}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+                {isDiff && foldSelectedEp.statut !== "monte" && (
+                  <small
+                    style={{ color: "var(--muted-foreground)", marginTop: 6 }}
+                  >
+                    Diffusion : seul Monté → Publié est autorisé.
+                  </small>
+                )}
+              </div>
+
+              <div className="field" style={{ marginBottom: 0 }}>
+                <label htmlFor="foldBlocker">Note de blocage</label>
+                <textarea
+                  id="foldBlocker"
+                  className="textarea"
+                  disabled={isDiff || loading}
+                  placeholder="Ex. Attente confirmation invité ou validation audio..."
+                  value={foldBlockerDraft}
+                  onChange={(e) => setFoldBlockerDraft(e.target.value)}
+                />
+                {!isDiff && (
+                  <button
+                    type="button"
+                    className="btn btn-primary"
+                    style={{ marginTop: 8 }}
+                    disabled={loading}
+                    onClick={() => handleFoldBlockerSave(foldSelectedEp)}
+                  >
+                    {loading ? "Enregistrement..." : "Enregistrer la note"}
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+        </>
       ) : viewMode === "kanban" ? (
         <div className="kanban-board">
           {STATUS_ORDER.filter(

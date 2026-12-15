@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { Lock, Plus } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import { useIsFoldDualPane } from "@/lib/useFoldable";
 import {
   formatDateFr,
   getInitials,
@@ -18,6 +19,7 @@ interface InvitesClientProps {
 
 export function InvitesClient({ initialInvites, role }: InvitesClientProps) {
   const supabase = createClient();
+  const isFoldDualPane = useIsFoldDualPane();
 
   const [invites, setInvites] = useState<Invite[]>(initialInvites);
   const [search, setSearch] = useState("");
@@ -184,12 +186,18 @@ export function InvitesClient({ initialInvites, role }: InvitesClientProps) {
               </p>
             </div>
           ) : (
-            <div className="split-grid">
-              <div
-                className={`guests-list-pane ${
-                  mobileDetailOpen ? "is-hidden-mobile" : ""
-                }`}
-              >
+            <>
+              {isFoldDualPane && (
+                <div className="fold-hinge-note">
+                  Annuaire à gauche · Fiche &amp; historique à droite (Dual-Pane)
+                </div>
+              )}
+              <div className={isFoldDualPane ? "fold-dual-pane" : "split-grid"}>
+                <div
+                  className={`fold-pane guests-list-pane ${
+                    mobileDetailOpen ? "is-hidden-mobile" : ""
+                  }`}
+                >
                 {filtered.map((g) => (
                   <button
                     key={g.id}
@@ -220,7 +228,7 @@ export function InvitesClient({ initialInvites, role }: InvitesClientProps) {
               </div>
 
               <div
-                className={`guests-detail-pane ${
+                className={`fold-pane guests-detail-pane ${
                   !mobileDetailOpen ? "is-hidden-mobile" : ""
                 }`}
               >
@@ -342,66 +350,138 @@ export function InvitesClient({ initialInvites, role }: InvitesClientProps) {
                         Historique de participation (
                         {selected.episode_invites?.length ?? 0})
                       </h3>
-                      <div className="table-wrap">
-                        <table>
-                          <thead>
-                            <tr>
-                              <th>Épisode</th>
-                              <th>Statut</th>
-                              <th>Date cible</th>
-                            </tr>
-                          </thead>
-                          <tbody>
-                            {!selected.episode_invites ||
-                            selected.episode_invites.length === 0 ? (
-                              <tr>
-                                <td colSpan={3}>
-                                  Aucune participation enregistrée.
-                                </td>
-                              </tr>
-                            ) : (
-                              selected.episode_invites.map(
-                                (link, idx) =>
-                                  link.episode && (
-                                    <tr key={`${link.episode.id}-${idx}`}>
-                                      <td>
-                                        <strong>{link.episode.titre}</strong>
-                                        <div
-                                          style={{
-                                            fontSize: 13,
-                                            color: "var(--muted-foreground)",
-                                          }}
-                                        >
-                                          {link.episode.emission?.titre ??
-                                            "Émission"}{" "}
-                                          · #
-                                          {String(
-                                            link.episode.numero_episode
-                                          ).padStart(2, "0")}
-                                        </div>
-                                      </td>
-                                      <td>
-                                        <StatusBadge
-                                          status={link.episode.statut}
-                                        />
-                                      </td>
-                                      <td className="tabular">
-                                        {formatDateFr(
-                                          link.episode.date_cible_publication
-                                        )}
-                                      </td>
-                                    </tr>
-                                  )
+                      {isFoldDualPane ? (
+                        !selected.episode_invites ||
+                        selected.episode_invites.length === 0 ? (
+                          <p
+                            style={{
+                              color: "var(--muted-foreground)",
+                              fontSize: 14,
+                              margin: 0,
+                            }}
+                          >
+                            Aucune participation enregistrée.
+                          </p>
+                        ) : (
+                          selected.episode_invites.map(
+                            (link, idx) =>
+                              link.episode && (
+                                <div
+                                  key={`${link.episode.id}-${idx}`}
+                                  className="history-card-item"
+                                >
+                                  <div
+                                    style={{
+                                      fontWeight: 600,
+                                      fontSize: 14,
+                                      lineHeight: 1.35,
+                                    }}
+                                  >
+                                    {link.episode.titre}
+                                  </div>
+                                  <div
+                                    style={{
+                                      fontSize: 13,
+                                      color: "var(--muted-foreground)",
+                                    }}
+                                  >
+                                    {link.episode.emission?.titre ?? "Émission"}{" "}
+                                    · #
+                                    {String(
+                                      link.episode.numero_episode
+                                    ).padStart(2, "0")}
+                                  </div>
+                                  <div
+                                    style={{
+                                      display: "flex",
+                                      alignItems: "center",
+                                      justifyContent: "space-between",
+                                      gap: 8,
+                                      flexWrap: "wrap",
+                                    }}
+                                  >
+                                    <StatusBadge
+                                      status={link.episode.statut}
+                                    />
+                                    <span
+                                      className="tabular"
+                                      style={{
+                                        fontSize: 13,
+                                        color: "var(--muted-foreground)",
+                                      }}
+                                    >
+                                      {formatDateFr(
+                                        link.episode.date_cible_publication
+                                      )}
+                                    </span>
+                                  </div>
+                                </div>
                               )
-                            )}
-                          </tbody>
-                        </table>
-                      </div>
+                          )
+                        )
+                      ) : (
+                        <div className="table-wrap">
+                          <table>
+                            <thead>
+                              <tr>
+                                <th>Épisode</th>
+                                <th>Statut</th>
+                                <th>Date cible</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {!selected.episode_invites ||
+                              selected.episode_invites.length === 0 ? (
+                                <tr>
+                                  <td colSpan={3}>
+                                    Aucune participation enregistrée.
+                                  </td>
+                                </tr>
+                              ) : (
+                                selected.episode_invites.map(
+                                  (link, idx) =>
+                                    link.episode && (
+                                      <tr key={`${link.episode.id}-${idx}`}>
+                                        <td>
+                                          <strong>{link.episode.titre}</strong>
+                                          <div
+                                            style={{
+                                              fontSize: 13,
+                                              color: "var(--muted-foreground)",
+                                            }}
+                                          >
+                                            {link.episode.emission?.titre ??
+                                              "Émission"}{" "}
+                                            · #
+                                            {String(
+                                              link.episode.numero_episode
+                                            ).padStart(2, "0")}
+                                          </div>
+                                        </td>
+                                        <td>
+                                          <StatusBadge
+                                            status={link.episode.statut}
+                                          />
+                                        </td>
+                                        <td className="tabular">
+                                          {formatDateFr(
+                                            link.episode.date_cible_publication
+                                          )}
+                                        </td>
+                                      </tr>
+                                    )
+                                )
+                              )}
+                            </tbody>
+                          </table>
+                        </div>
+                      )}
                     </div>
                   </>
                 )}
               </div>
-            </div>
+              </div>
+            </>
           )}
         </>
       )}
