@@ -70,6 +70,7 @@ erDiagram
 | `campagnes_sponsors` | `id` (`uuid` PK), `annonceur` (`text` NOT NULL), `nom_campagne` (`text` NOT NULL), `perimetre` (`text`), `budget_euros` (`numeric(10,2)`), `date_debut` (`date`), `date_fin` (`date`), `statut` (`text`) | Données financières/contractuelles **sensibles** réservées au rôle `direction` (+ préparation espace partenaires). `CHECK (date_fin >= date_debut)`. |
 | `episode_sponsors` | `id` (`uuid` PK), `campagne_id` (`uuid` FK → `campagnes_sponsors` ON DELETE CASCADE), `episode_id` (`uuid` FK → `episodes` ON DELETE CASCADE), `emplacement` (`text`: pre_roll/mid_roll/post_roll) | **Table de jonction N:N** reliant campagnes sponsors et épisodes diffusés. `UNIQUE (campagne_id, episode_id)`. |
 | `metriques_audience` | `id` (`uuid` PK), `diffusion_id` (`uuid` FK → `diffusions` ON DELETE CASCADE), `source_api` (`text` NOT NULL), `ecoutes_total` (`int`), `payload_brut` (`jsonb`), `statut_synchro` (`text`: ok/erreur/cache), `message_erreur` (`text`), `synced_at` (`timestamptz` NOT NULL) | Stocke les données rapatriées par l'API externe et assure le **repli en cache** en cas de panne API sans ralentir l'UI. |
+| `directives_direction` | `id` (`uuid` PK), `episode_id` (`uuid` UNIQUE FK → `episodes` ON DELETE CASCADE), `destinataire` (`text`), `cause_identifiee` (`text`), `recommandation` (`text`), `note_direction` (`text`), `statut` (`text`), `retour_equipe` (`text`), `updated_by` (`uuid` FK → `profiles`), `updated_at` (`timestamptz`) | Notes éditoriales collaboratives Direction → équipes (`supabase/migrations/202612170001_directives_direction.sql`). `CHECK (destinataire IN ('production', 'diffusion', 'tous'))` et `CHECK (statut IN ('a_faire', 'en_cours', 'traitee'))`. |
 
 ---
 
@@ -92,6 +93,7 @@ erDiagram
 | `enregistrements` | Lecture / Création / Modif | Lecture seule | Lecture / Création / Modif / Suppression |
 | `diffusions` & `metriques_audience` | Lecture seule | **Lecture / Création / Modif / Synchro API** | Lecture / Création / Modif / Suppression |
 | `campagnes_sponsors` & `episode_sponsors` | **Aucun accès (refus RLS)** | **Aucun accès (refus RLS)** | **Lecture / Création / Modif / Suppression** |
+| `directives_direction` | Lecture filtrée (`destinataire IN ('production', 'tous')`) + modif limitée à `statut` et `retour_equipe` (trigger `private.guard_directives_team_update()`) | Lecture filtrée (`destinataire IN ('diffusion', 'tous')`) + modif limitée à `statut` et `retour_equipe` (trigger `private.guard_directives_team_update()`) | **Lecture / Création / Modif / Suppression** |
 
 - **Principe de mise en œuvre** : une fonction SQL `public.current_user_role()` lit le rôle depuis `profiles` pour `auth.uid()`. Chaque table active `ALTER TABLE ... ENABLE ROW LEVEL SECURITY;`.
 - **Test de validation obligatoire (Jalon 3)** : un utilisateur connecté avec le rôle `diffusion` qui interroge `campagnes_sponsors` (ou tente une lecture/écriture hors périmètre via l'API Supabase) obtient 0 ligne / erreur de permission `42501` RLS.

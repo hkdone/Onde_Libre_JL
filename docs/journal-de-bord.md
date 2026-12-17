@@ -13,7 +13,7 @@
 | **2. Base de données & RLS** | Créer les 10 tables dans Supabase avec contraintes anti-doublons et sécurité ligne par ligne | `C10`, `C13` | Migrations SQL dans `supabase/migrations/`, schéma actif, RLS sur 100 % des tables, captures preuves | — | ✅ Terminé |
 | **3. Design System & App Web** | Concevoir les écrans (WCAG AA) et connecter l'app (≥ 3 écrans + pipeline 5 statuts) | `C9` | `DESIGN.md`, tokens TweakCN, application connectée (Épisodes, Invités, Direction) | **Jalon 2** | ✅ Terminé |
 | **4. Authentification & Rôles** | Activer les comptes et prouver par test qu'un rôle non autorisé est bloqué en base | `C13`, `C9` | Supabase Auth (`profiles` + trigger), 3 rôles actifs, test à 2 comptes (`diffusion` bloqué sur sponsors) | **Jalon 3** | ✅ Terminé |
-| **5. Intégration API / MCP** | Architecture hybride : flux RSS réel paramétrable (3 erreurs) + couche analytique Direction | `C11`, `C12` | Route serveur `/api/sync-audience` (RSS réel + option clé serveur), gestion indisponible / vide / invalide + cache, page Analyse Direction | — | 🟡 Prête à démarrer |
+| **5. Intégration API / MCP** | Architecture hybride : flux RSS réel paramétrable (3 erreurs) + couche analytique Direction & Notes éditoriales | `C11`, `C12` | Route serveur `/api/sync-audience` (RSS réel + option clé serveur), gestion indisponible / vide / invalide + cache, page Analyse Direction + `/directives` | — | ✅ Terminé |
 | **6. Production, Doc & Dossier** | Déployer sur Vercel via GitHub, finaliser les guides et boucler le dossier écrit RNCP | `C14` | Repo GitHub + `CHANGELOG.md`, app en ligne, guide d'usage + dépannage, PDF ≤ 20 p. (J-5 + 100 % `learning.cube.fr`) | — | ⬜ À venir |
 
 ---
@@ -105,11 +105,17 @@ Le **RLS (Row Level Security)** s'applique table par table directement dans Post
   - [x] Exécuter le test à 2 fenêtres (`diffusion` bloqué sur sponsors/invités), archiver `E4-C13-test-RLS-profil-interdit-1.png` et `E4-C13-test-RLS-profil-interdit-2-preuve.png` dans `docs/preuves/` et rédiger [jalon-3-guide-presentation.md](file:///c:/Users/jeanv/Desktop/Formation%20Cube/docs/jalon-3-guide-presentation.md).
 - **Journal d'exécution & preuves de blocage** : 3 comptes confirmés et actifs vérifiés dans `public.profiles` (`direction`, `production`, `diffusion`) ; test réel en session `diffusion` confirmant `0 ligne retournée — accès bloqué par RLS Supabase` sur `campagnes_sponsors` et `invites`.
 
-### Étape 5 — Intégration API / MCP & Gestion d'erreurs — ⬜ À venir
+### Étape 5 — Intégration API / MCP & Gestion d'erreurs — ✅ Terminée
 - **Décision hybride validée** :
   - **Couche 1 (réelle, `C11`/`C12`)** : menu de paramétrage + appel serveur `/api/sync-audience` vers un flux RSS public / API Apple Podcasts (URL paramétrable), mesure réelle du temps de réponse, option extensible pour connecteur à clé API serveur (Ausha/Spotify hors navigateur), et démonstration des 3 pannes (indisponible + cache, réponse vide, données invalides).
-  - **Couche 2 (démonstration métier Direction)** : page d'analyse d'audience réservée à `direction` (courbe de rétention et point de « zap », durée idéale par émission, impact des invités, exposition/ROI des emplacements sponsors `pre_roll`/`mid_roll`/`post_roll`, avis auditeurs & 3 ajustements recommandés).
-- **Journal d'exécution & tests d'erreurs** : *(à compléter à l'Étape 5)*.
+  - **Couche 2 (démonstration métier Direction)** : page `/audience` d'analyse d'audience réservée à `direction` (courbe de rétention et point de « zap », durée idéale par émission, impact des invités, exposition/ROI des emplacements sponsors `pre_roll`/`mid_roll`/`post_roll`, avis auditeurs & 3 ajustements recommandés).
+- **Liste de contrôle d'exécution** :
+  - [x] Créer la branche `Etape_5` depuis `main`.
+  - [x] Implémenter la route serveur `src/app/api/sync-audience/route.ts` (appel RSS réel + latence + 3 cas d'erreur + repli cache `metriques_audience`).
+  - [x] Créer l'écran `/audience` (`AudiencePage` + `AudienceClient` réservé `direction`) responsive Desktop / Mobile / Fold Dual-Pane, l'édition des notes éditoriales (`directives_direction` + RLS par destinataire) et l'onglet **`Notes éditoriales`** (`/directives`) pour `production` et `diffusion`.
+  - [x] Rédiger la justification écrite dans [integration-api-justification.md](file:///c:/Users/jeanv/Desktop/Formation%20Cube/docs/integration-api-justification.md).
+  - [x] Tester en direct la synchro RSS réelle, les 3 boutons d'erreur et la vue Direction `/audience`, archiver les captures dans `docs/preuves/` et mettre à jour `Q3`.
+- **Journal d'exécution & tests d'erreurs** : synchronisation RSS réelle vérifiée avec mesure de latence et stockage JSONB dans `metriques_audience` (`E5-C11-sync-rss-ok.png`) ; les 3 cas d'erreur (`HTTP 503` indisponible + repli cache, `HTTP 200` réponse vide sans écrasement, `HTTP 422` données invalides rejetées) validés en direct (`E5-C11-gestion-erreurs.png`) ; 11e table `directives_direction` déployée et testée entre `direction`, `production` et `diffusion` (`/directives` — *Notes éditoriales*) avec support responsive Fold Dual-Pane corrigé.
 
 ### Étape 6 — Déploiement Vercel, Documentation & Soutenance — ⬜ À venir
 - **Attendus** : push GitHub propre + déploiement Vercel + 5 vérifications post-déploiement, `docs/guide-utilisation.md`, `docs/depannage.md`, `CHANGELOG.md`, et export PDF final du dossier RNCP (≤ 20 pages, **0 URL**, dépôt à J-5 + 100 % `learning.cube.fr`).

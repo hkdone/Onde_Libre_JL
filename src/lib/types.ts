@@ -95,6 +95,66 @@ export interface CampagneSponsor {
   }[];
 }
 
+export interface DiffusionOption {
+  id: string;
+  episode_id: string;
+  plateforme: string;
+  url_externe: string | null;
+  episode_titre: string;
+  emission_titre: string;
+}
+
+export interface RssFeedItem {
+  title: string;
+  pubDate: string | null;
+  guid: string | null;
+  duration: string | null;
+  audioUrl: string | null;
+}
+
+export interface MetriqueAudience {
+  id: string;
+  diffusion_id: string;
+  source_api: string;
+  ecoutes_total: number | null;
+  payload_brut: {
+    channelTitle?: string;
+    feedUrl?: string;
+    latencyMs?: number;
+    itemsCount?: number;
+    items?: RssFeedItem[];
+    [key: string]: unknown;
+  } | null;
+  statut_synchro: "ok" | "erreur" | "cache";
+  message_erreur: string | null;
+  synced_at: string;
+}
+
+export type DirectiveDestinataire = "production" | "diffusion" | "tous";
+export type DirectiveStatut = "a_faire" | "en_cours" | "traitee";
+
+export interface DirectiveDirection {
+  id: string;
+  episode_id: string;
+  zap_minute: number | null;
+  diagnostic_pourquoi: string;
+  conseil_action: string;
+  directive_direction: string | null;
+  destinataire: DirectiveDestinataire;
+  statut: DirectiveStatut;
+  retour_equipe: string | null;
+  updated_at: string;
+  episode?: {
+    id: string;
+    numero_episode: number;
+    titre: string;
+    statut: EpisodeStatus;
+    emission: {
+      titre: string;
+    } | null;
+  } | null;
+}
+
 export const STATUS_ORDER: EpisodeStatus[] = [
   "idee",
   "invite_confirme",

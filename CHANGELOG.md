@@ -4,6 +4,18 @@ Toutes les évolutions notables du projet **Onde Libre Studio** sont consignées
 
 Le format suit les principes de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [0.5.0] - 2026-12-17 — Étape 5 : Intégration API RSS, Gestion des 3 Erreurs & Notes éditoriales (`C11`, `C12`)
+
+### Ajouté
+- **Route serveur de synchronisation externe** (`src/app/api/sync-audience/route.ts`) : appel HTTP réel côté serveur vers un flux RSS public paramétrable (mesure de latence, parsing XML, persistance JSONB dans `metriques_audience`, option de clé API serveur via variables d'environnement) et gestion des 3 erreurs (`error_unavailable` HTTP `503` + repli cache, `error_empty` HTTP `200`, `error_invalid` HTTP `422`).
+- **Espace Analyse d'audience Direction (`/audience`)** : `src/app/audience/page.tsx` et `src/components/AudienceClient.tsx` réservés à `direction` (KPIs dynamiques par épisode, courbe de rétention SVG avec point de zap, performances invités, exposition sponsors croisée avec `campagnes_sponsors`, avis auditeurs et édition des *Notes éditoriales*).
+- **Workflow collaboratif *Notes éditoriales* (`/directives`)** : migration SQL `supabase/migrations/202612170001_directives_direction.sql` (11e table `directives_direction` avec RLS filtrée par destinataire et trigger `private.guard_directives_team_update()`), `src/app/directives/page.tsx` et `src/components/DirectivesClient.tsx` pour `production` et `diffusion`.
+- **Preuves & justification** : `docs/integration-api-justification.md`, `docs/preuves/E5-C11-sync-rss-ok.png`, `docs/preuves/E5-C11-gestion-erreurs.png`.
+
+### Modifié
+- `src/app/globals.css` & `src/components/AppShell.tsx` : navigation à 4 onglets équilibrés selon le rôle et durcissement responsive du mode *Fold Dual-Pane* (`minmax(0, 1fr)`).
+- `docs/architecture.md`, `docs/journal-de-bord.md`, `docs/preuves/README.md`, `docs/dossier-rncp-brouillon.md` (`Q2`, `Q3`) et `README.md` : mise à jour complète de l'Étape 5.
+
 ## [0.4.0] - 2026-12-17 — Jalon 3 : Authentification, 3 Rôles & Preuve RLS (`C13`, `C9`)
 
 ### Ajouté

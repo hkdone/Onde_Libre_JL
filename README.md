@@ -25,7 +25,7 @@ Projet professionnel réalisé dans le cadre du titre **RNCP 39108 — Product B
 | **Étape 2** | Modèle de données Supabase, contraintes & politiques RLS (`supabase/migrations/`) | `C10`, `C13` | ✅ Complété & versionné (`Etape_2`) |
 | **Étape 3 → Jalon 2** | Design System, maquettes & application web connectée (≥ 3 écrans, pipeline) | `C9` | ✅ Prêt pour revue mentor (`Etape_3`) |
 | **Étape 4 → Jalon 3** | Authentification par compte, 3 rôles & tests de blocage d'accès RLS | `C13`, `C9` | ✅ Prêt pour revue mentor (`Etape_4`) |
-| **Étape 5** | Intégration API/MCP active, gestion des 3 cas d'erreur, repli & justification | `C11`, `C12` | ⬜ À faire |
+| **Étape 5** | Intégration API/MCP active, gestion des 3 cas d'erreur, repli, analyse Direction & Notes éditoriales | `C11`, `C12` | ✅ Complété (`Etape_5`) |
 | **Étape 6** | Versionnage final GitHub, mise en production, guides d'usage & dépannage | `C14` | ⬜ À faire |
 
 ## Démarrage local
@@ -43,7 +43,9 @@ Projet professionnel réalisé dans le cadre du titre **RNCP 39108 — Product B
    - `/reset-password` : choix d'un nouveau mot de passe (8 caractères minimum) après callback `/auth/callback` ;
    - `/episodes` : pipeline éditorial en 5 statuts (`idee` → `publie`) et suivi des blocages ;
    - `/invites` : annuaire anti-doublon et historique de participation ;
-   - `/pilotage` : vue Direction (KPIs, lancements de rentrée et campagnes sponsors).
+   - `/pilotage` : vue Direction (KPIs, lancements de rentrée et campagnes sponsors) ;
+   - `/audience` : analyse d'audience Direction, synchronisation RSS/API (`/api/sync-audience`) avec gestion des 3 pannes et édition des *Notes éditoriales* (réservé à `direction`) ;
+   - `/directives` : onglet *Notes éditoriales* permettant aux équipes `production` et `diffusion` de consulter les recommandations Direction et de renvoyer leur suivi.
 4. Pour consulter la maquette interactive autonome (avec simulateur de rôles, d'états et de smartphones pliants), ouvrir directement [la maquette HTML (`docs/maquettes/index.html`)](docs/maquettes/index.html) dans le navigateur.
 
 ## Documentation du projet
@@ -55,6 +57,7 @@ Projet professionnel réalisé dans le cadre du titre **RNCP 39108 — Product B
 - [Design System (`docs/DESIGN.md`)](docs/DESIGN.md) — direction artistique, tokens TweakCN, accessibilité WCAG AA et ergonomie multi-écrans.
 - [Maquette interactive (`docs/maquettes/index.html`)](docs/maquettes/index.html) et [note de relais (`docs/maquettes/note-relais.md`)](docs/maquettes/note-relais.md).
 - [Guide de présentation Jalon 1 (`docs/jalon-1-guide-presentation.md`)](docs/jalon-1-guide-presentation.md), [Jalon 2 (`docs/jalon-2-guide-presentation.md`)](docs/jalon-2-guide-presentation.md) et [Jalon 3 (`docs/jalon-3-guide-presentation.md`)](docs/jalon-3-guide-presentation.md).
+- [Justification de l'intégration API (`docs/integration-api-justification.md`)](docs/integration-api-justification.md) — architecture hybride, limites des APIs podcast et gestion des 3 erreurs.
 - [Migrations SQL (`supabase/migrations/`)](supabase/migrations/) et [jeu de données de démo (`supabase/seed.sql`)](supabase/seed.sql).
 - [Journal de bord (`docs/journal-de-bord.md`)](docs/journal-de-bord.md) — suivi chronologique du projet.
 - [Suivi des preuves RNCP (`docs/preuves/README.md`)](docs/preuves/README.md) — registre des captures et preuves par compétence.

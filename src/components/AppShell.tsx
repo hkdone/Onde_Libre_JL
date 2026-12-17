@@ -2,7 +2,15 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Columns3, LogOut, Mic, TrendingUp, Users } from "lucide-react";
+import {
+  ClipboardCheck,
+  Columns3,
+  LogOut,
+  Mic,
+  Radio,
+  TrendingUp,
+  Users,
+} from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { Profile, ROLE_LABELS } from "@/lib/types";
 
@@ -21,6 +29,8 @@ export function AppShell({ profile, children }: AppShellProps) {
     router.push("/login");
     router.refresh();
   };
+
+  const isDirection = profile?.role === "direction";
 
   const navItems = [
     {
@@ -41,6 +51,23 @@ export function AppShell({ profile, children }: AppShellProps) {
       shortLabel: "Pilotage",
       icon: <TrendingUp size={18} aria-hidden="true" />,
     },
+    ...(isDirection
+      ? [
+          {
+            href: "/audience",
+            label: "Audience & API",
+            shortLabel: "Audience",
+            icon: <Radio size={18} aria-hidden="true" />,
+          },
+        ]
+      : [
+          {
+            href: "/directives",
+            label: "Notes éditoriales",
+            shortLabel: "Notes",
+            icon: <ClipboardCheck size={18} aria-hidden="true" />,
+          },
+        ]),
   ];
 
   const roleLabel = profile ? ROLE_LABELS[profile.role] : "Compte en attente";
@@ -145,7 +172,10 @@ export function AppShell({ profile, children }: AppShellProps) {
         </main>
       </div>
 
-      <nav className="bottom-nav" aria-label="Navigation mobile">
+      <nav
+        className="bottom-nav has-four-tabs"
+        aria-label="Navigation mobile"
+      >
         <Link
           href="/episodes"
           className="bottom-nav-btn"
@@ -171,6 +201,27 @@ export function AppShell({ profile, children }: AppShellProps) {
           <TrendingUp size={20} aria-hidden="true" />
           <span>Pilotage</span>
         </Link>
+        {isDirection ? (
+          <Link
+            href="/audience"
+            className="bottom-nav-btn"
+            aria-current={pathname.startsWith("/audience") ? "page" : undefined}
+          >
+            <Radio size={20} aria-hidden="true" />
+            <span>Audience</span>
+          </Link>
+        ) : (
+          <Link
+            href="/directives"
+            className="bottom-nav-btn"
+            aria-current={
+              pathname.startsWith("/directives") ? "page" : undefined
+            }
+          >
+            <ClipboardCheck size={20} aria-hidden="true" />
+            <span>Notes</span>
+          </Link>
+        )}
       </nav>
     </>
   );

@@ -209,7 +209,7 @@ h2 {
 
 .fold-dual-pane {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   column-gap: max(
     24px,
     calc(env(viewport-segment-left 1 0) - env(viewport-segment-width 0 0))
@@ -219,6 +219,14 @@ h2 {
 
 .fold-pane {
   min-width: 0;
+  max-width: 100%;
+}
+
+.fold-pane > *,
+.fold-pane .card-panel {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .fold-hinge-note {
@@ -1033,6 +1041,9 @@ tr.clickable-row:hover {
     min-height: 64px;
     box-shadow: 0 -4px 16px rgba(28, 25, 23, 0.08);
   }
+  .bottom-nav.has-four-tabs {
+    grid-template-columns: repeat(4, 1fr);
+  }
   .overlay {
     align-items: flex-end;
     justify-content: center;
@@ -1087,6 +1098,10 @@ tr.clickable-row:hover {
   .episode-card {
     padding: 12px;
   }
+  .bottom-nav-btn {
+    font-size: 11px;
+    padding: 4px 2px;
+  }
 }
 
 @media (horizontal-viewport-segments: 2) {
@@ -1122,13 +1137,13 @@ tr.clickable-row:hover {
   .bottom-nav {
     display: grid;
     grid-template-columns:
-      1fr
-      1fr
+      minmax(0, 1fr)
+      minmax(0, 1fr)
       max(
         24px,
         calc(env(viewport-segment-left 1 0) - env(viewport-segment-width 0 0))
       )
-      2fr;
+      minmax(0, 2fr);
     position: fixed;
     bottom: 0;
     left: 0;
@@ -1139,6 +1154,17 @@ tr.clickable-row:hover {
     padding: 8px 10px calc(10px + env(safe-area-inset-bottom));
     min-height: 64px;
     box-shadow: 0 -4px 16px rgba(28, 25, 23, 0.08);
+  }
+  .bottom-nav.has-four-tabs {
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(0, 1fr)
+      max(
+        24px,
+        calc(env(viewport-segment-left 1 0) - env(viewport-segment-width 0 0))
+      )
+      minmax(0, 1fr)
+      minmax(0, 1fr);
   }
   .hinge-spacer {
     display: block;
