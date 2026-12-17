@@ -12,8 +12,8 @@
 | **1. Cadrage & Architecture** | Poser le périmètre, les tables prévues, les rôles et la note pour Camille **sans coder** | `C14` | [GEMINI.md](file:///c:/Users/jeanv/Desktop/Formation%20Cube/GEMINI.md), [architecture.md](file:///c:/Users/jeanv/Desktop/Formation%20Cube/docs/architecture.md), [note-cadrage-direction.md](file:///c:/Users/jeanv/Desktop/Formation%20Cube/docs/note-cadrage-direction.md) | **Jalon 1** | ✅ Terminé |
 | **2. Base de données & RLS** | Créer les 10 tables dans Supabase avec contraintes anti-doublons et sécurité ligne par ligne | `C10`, `C13` | Migrations SQL dans `supabase/migrations/`, schéma actif, RLS sur 100 % des tables, captures preuves | — | ✅ Terminé |
 | **3. Design System & App Web** | Concevoir les écrans (WCAG AA) et connecter l'app (≥ 3 écrans + pipeline 5 statuts) | `C9` | `DESIGN.md`, tokens TweakCN, application connectée (Épisodes, Invités, Direction) | **Jalon 2** | ✅ Terminé |
-| **4. Authentification & Rôles** | Activer les comptes et prouver par test qu'un rôle non autorisé est bloqué en base | `C13`, `C9` | Supabase Auth (`profiles` + trigger), 3 rôles actifs, test à 2 comptes (`diffusion` bloqué sur sponsors) | **Jalon 3** | 🟡 Prête à démarrer |
-| **5. Intégration API / MCP** | Rapatrier des données externes (RSS, Spotify ou Ausha) et gérer les 3 cas d'erreur | `C11`, `C12` | Route serveur / Edge Function sécurisée, gestion indisponible / vide / invalide + cache, justification écrite | — | ⬜ À venir |
+| **4. Authentification & Rôles** | Activer les comptes et prouver par test qu'un rôle non autorisé est bloqué en base | `C13`, `C9` | Supabase Auth (`profiles` + trigger), 3 rôles actifs, test à 2 comptes (`diffusion` bloqué sur sponsors) | **Jalon 3** | ✅ Terminé |
+| **5. Intégration API / MCP** | Architecture hybride : flux RSS réel paramétrable (3 erreurs) + couche analytique Direction | `C11`, `C12` | Route serveur `/api/sync-audience` (RSS réel + option clé serveur), gestion indisponible / vide / invalide + cache, page Analyse Direction | — | 🟡 Prête à démarrer |
 | **6. Production, Doc & Dossier** | Déployer sur Vercel via GitHub, finaliser les guides et boucler le dossier écrit RNCP | `C14` | Repo GitHub + `CHANGELOG.md`, app en ligne, guide d'usage + dépannage, PDF ≤ 20 p. (J-5 + 100 % `learning.cube.fr`) | — | ⬜ À venir |
 
 ---
@@ -94,13 +94,21 @@ Le **RLS (Row Level Security)** s'applique table par table directement dans Post
   - [x] Archiver les captures *Maquettes vs Écrans livrés* dans `docs/preuves/` (`E3-C9-maquette-pipeline.png`, `E3-C9-maquette-responsive-fold.png`, `E3-C9-app-pipeline.png`, `E3-C9-app-invites.png`, `E3-C9-app-pilotage.png`) et compléter `Q1` dans [dossier-rncp-brouillon.md](file:///c:/Users/jeanv/Desktop/Formation%20Cube/docs/dossier-rncp-brouillon.md).
 - **Journal d'exécution & écarts maquette/livré** : (1) sélecteur de rôle simulé remplacé par l'authentification réelle Supabase Auth (`/login`) + blocage `en_attente` ; (2) données statiques remplacées par requêtes PostgreSQL avec gestion réelle `23505`/RLS ; (3) bandeau simulation retiré au profit des media queries CSS natives (mobile, tablette, pliants `viewport-segments`). Guide de soutenance rédigé dans [jalon-2-guide-presentation.md](file:///c:/Users/jeanv/Desktop/Formation%20Cube/docs/jalon-2-guide-presentation.md).
 
-### Étape 4 — Authentification & Rôles (Jalon 3) — ⬜ À venir
-- **Attendus** : Supabase Auth par email + mot de passe, aiguillage post-connexion selon `role` et `statut`, test à 2 comptes dans 2 fenêtres prouvant que `diffusion` est bloqué sur `campagnes_sponsors` (erreur RLS / 0 ligne).
-- **Journal d'exécution & preuves de blocage** : *(à compléter à l'Étape 4)*.
+### Étape 4 — Authentification & Rôles (Jalon 3) — ✅ Terminée
+- **Attendus** : Supabase Auth par email + mot de passe, middleware SSR de protection des routes, parcours mot de passe oublié (≥ 8 car.), gestion des accès par `direction`, et test à 2 comptes dans 2 fenêtres prouvant que `diffusion` est bloqué sur `campagnes_sponsors` et `invites` (erreur RLS / 0 ligne).
+- **Liste de contrôle d'exécution** :
+  - [x] Créer la branche `Etape_4` depuis `main`.
+  - [x] Ajouter le middleware Next.js SSR (`src/middleware.ts`) pour rafraîchir la session et protéger les routes privées.
+  - [x] Ajouter le parcours mot de passe oublié / réinitialisation (`src/app/auth/callback/route.ts`, `src/app/reset-password/page.tsx`, mot de passe ≥ 8 caractères).
+  - [x] Ajouter la gestion des rôles/statuts équipe pour `direction` (`TeamAccessPanel`) et la preuve live RLS (`RlsCheckCard`) sur `/pilotage`.
+  - [x] Créer et activer les 3 comptes de test (`direction`, `production`, `diffusion`) dans Supabase Auth + configurer `Site URL` / `Redirect URLs`.
+  - [x] Exécuter le test à 2 fenêtres (`diffusion` bloqué sur sponsors/invités), archiver `E4-C13-test-RLS-profil-interdit-1.png` et `E4-C13-test-RLS-profil-interdit-2-preuve.png` dans `docs/preuves/` et rédiger [jalon-3-guide-presentation.md](file:///c:/Users/jeanv/Desktop/Formation%20Cube/docs/jalon-3-guide-presentation.md).
+- **Journal d'exécution & preuves de blocage** : 3 comptes confirmés et actifs vérifiés dans `public.profiles` (`direction`, `production`, `diffusion`) ; test réel en session `diffusion` confirmant `0 ligne retournée — accès bloqué par RLS Supabase` sur `campagnes_sponsors` et `invites`.
 
 ### Étape 5 — Intégration API / MCP & Gestion d'erreurs — ⬜ À venir
-- **À décider avant de coder** : service externe retenu (Flux RSS Apple Podcasts vs Spotify Web API vs Ausha).
-- **Attendus** : appel côté serveur uniquement, écriture dans `metriques_audience`, gestion et test des 3 pannes (indisponible + cache, réponse vide, données invalides), justification écrite.
+- **Décision hybride validée** :
+  - **Couche 1 (réelle, `C11`/`C12`)** : menu de paramétrage + appel serveur `/api/sync-audience` vers un flux RSS public / API Apple Podcasts (URL paramétrable), mesure réelle du temps de réponse, option extensible pour connecteur à clé API serveur (Ausha/Spotify hors navigateur), et démonstration des 3 pannes (indisponible + cache, réponse vide, données invalides).
+  - **Couche 2 (démonstration métier Direction)** : page d'analyse d'audience réservée à `direction` (courbe de rétention et point de « zap », durée idéale par émission, impact des invités, exposition/ROI des emplacements sponsors `pre_roll`/`mid_roll`/`post_roll`, avis auditeurs & 3 ajustements recommandés).
 - **Journal d'exécution & tests d'erreurs** : *(à compléter à l'Étape 5)*.
 
 ### Étape 6 — Déploiement Vercel, Documentation & Soutenance — ⬜ À venir

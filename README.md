@@ -24,7 +24,7 @@ Projet professionnel réalisé dans le cadre du titre **RNCP 39108 — Product B
 | **Étape 1 → Jalon 1** | Cadrage technique, mémoire IA, architecture & note direction *(sans code)* | `C14` | ✅ Validé (`Jalon_1`) |
 | **Étape 2** | Modèle de données Supabase, contraintes & politiques RLS (`supabase/migrations/`) | `C10`, `C13` | ✅ Complété & versionné (`Etape_2`) |
 | **Étape 3 → Jalon 2** | Design System, maquettes & application web connectée (≥ 3 écrans, pipeline) | `C9` | ✅ Prêt pour revue mentor (`Etape_3`) |
-| **Étape 4 → Jalon 3** | Authentification par compte, 3 rôles & tests de blocage d'accès RLS | `C13`, `C9` | ⬜ À faire |
+| **Étape 4 → Jalon 3** | Authentification par compte, 3 rôles & tests de blocage d'accès RLS | `C13`, `C9` | ✅ Prêt pour revue mentor (`Etape_4`) |
 | **Étape 5** | Intégration API/MCP active, gestion des 3 cas d'erreur, repli & justification | `C11`, `C12` | ⬜ À faire |
 | **Étape 6** | Versionnage final GitHub, mise en production, guides d'usage & dépannage | `C14` | ⬜ À faire |
 
@@ -39,7 +39,8 @@ Projet professionnel réalisé dans le cadre du titre **RNCP 39108 — Product B
    npm run dev
    ```
 3. Ouvrir `http://localhost:3000` dans le navigateur :
-   - `/login` : connexion par compte Supabase Auth ;
+   - `/login` : connexion par compte Supabase Auth et demande de réinitialisation de mot de passe ;
+   - `/reset-password` : choix d'un nouveau mot de passe (8 caractères minimum) après callback `/auth/callback` ;
    - `/episodes` : pipeline éditorial en 5 statuts (`idee` → `publie`) et suivi des blocages ;
    - `/invites` : annuaire anti-doublon et historique de participation ;
    - `/pilotage` : vue Direction (KPIs, lancements de rentrée et campagnes sponsors).
@@ -53,7 +54,7 @@ Projet professionnel réalisé dans le cadre du titre **RNCP 39108 — Product B
 - [Conception UX (`docs/ux-conception.md`)](docs/ux-conception.md) — personas, parcours utilisateurs et wireframes mobile-first.
 - [Design System (`docs/DESIGN.md`)](docs/DESIGN.md) — direction artistique, tokens TweakCN, accessibilité WCAG AA et ergonomie multi-écrans.
 - [Maquette interactive (`docs/maquettes/index.html`)](docs/maquettes/index.html) et [note de relais (`docs/maquettes/note-relais.md`)](docs/maquettes/note-relais.md).
-- [Guide de présentation Jalon 1 (`docs/jalon-1-guide-presentation.md`)](docs/jalon-1-guide-presentation.md) et [guide de présentation Jalon 2 (`docs/jalon-2-guide-presentation.md`)](docs/jalon-2-guide-presentation.md).
+- [Guide de présentation Jalon 1 (`docs/jalon-1-guide-presentation.md`)](docs/jalon-1-guide-presentation.md), [Jalon 2 (`docs/jalon-2-guide-presentation.md`)](docs/jalon-2-guide-presentation.md) et [Jalon 3 (`docs/jalon-3-guide-presentation.md`)](docs/jalon-3-guide-presentation.md).
 - [Migrations SQL (`supabase/migrations/`)](supabase/migrations/) et [jeu de données de démo (`supabase/seed.sql`)](supabase/seed.sql).
 - [Journal de bord (`docs/journal-de-bord.md`)](docs/journal-de-bord.md) — suivi chronologique du projet.
 - [Suivi des preuves RNCP (`docs/preuves/README.md`)](docs/preuves/README.md) — registre des captures et preuves par compétence.

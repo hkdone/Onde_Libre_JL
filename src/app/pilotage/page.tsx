@@ -3,7 +3,7 @@ import { AppShell } from "@/components/AppShell";
 import { PilotageClient } from "@/components/PilotageClient";
 import { requireActiveProfile } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
-import { CampagneSponsor, Emission, Episode } from "@/lib/types";
+import { CampagneSponsor, Emission, Episode, Profile } from "@/lib/types";
 
 export default async function PilotagePage() {
   const { profile } = await requireActiveProfile();
@@ -27,14 +27,22 @@ export default async function PilotagePage() {
   ]);
 
   let campaigns: CampagneSponsor[] = [];
+  let teamProfiles: Profile[] = [];
   if (profile.role === "direction") {
-    const { data } = await supabase
-      .from("campagnes_sponsors")
-      .select(
-        "id, annonceur, nom_campagne, perimetre, budget_euros, date_debut, date_fin, statut"
-      )
-      .order("date_debut", { ascending: false });
-    campaigns = (data as CampagneSponsor[]) ?? [];
+    const [{ data: campaignsData }, { data: profilesData }] = await Promise.all([
+      supabase
+        .from("campagnes_sponsors")
+        .select(
+          "id, annonceur, nom_campagne, perimetre, budget_euros, date_debut, date_fin, statut"
+        )
+        .order("date_debut", { ascending: false }),
+      supabase
+        .from("profiles")
+        .select("id, nom_complet, email, role, statut")
+        .order("created_at"),
+    ]);
+    campaigns = (campaignsData as CampagneSponsor[]) ?? [];
+    teamProfiles = (profilesData as Profile[]) ?? [];
   }
 
   return (
@@ -43,6 +51,8 @@ export default async function PilotagePage() {
         episodes={(episodes as Episode[]) ?? []}
         emissions={(emissions as Emission[]) ?? []}
         campaigns={campaigns}
+        teamProfiles={teamProfiles}
+        currentUserId={profile.id}
         role={profile.role}
       />
     </AppShell>

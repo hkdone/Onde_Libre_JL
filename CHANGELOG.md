@@ -4,6 +4,19 @@ Toutes les évolutions notables du projet **Onde Libre Studio** sont consignées
 
 Le format suit les principes de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [0.4.0] - 2026-12-17 — Jalon 3 : Authentification, 3 Rôles & Preuve RLS (`C13`, `C9`)
+
+### Ajouté
+- **Protection SSR & réinitialisation de mot de passe** : `src/middleware.ts` (rafraîchissement de session Supabase et redirection vers `/login`), `src/app/auth/callback/route.ts`, `src/app/reset-password/page.tsx` (≥ 8 caractères) et mode *Mot de passe oublié* dans `src/app/login/page.tsx`.
+- **Gestion des accès Direction & Preuve RLS en direct** :
+  - `src/components/TeamAccessPanel.tsx` sur `/pilotage` : activation des comptes (`en_attente` / `actif` / `desactive`) et attribution des rôles (`production`, `diffusion`, `direction`) protégées en base par `profiles_update_direction`.
+  - `src/components/RlsCheckCard.tsx` sur `/pilotage` : test en direct côté PostgreSQL confirmant `0 ligne retournée` sur `campagnes_sponsors` et `invites` pour `diffusion`.
+- **Preuves & documentation Jalon 3** : `docs/preuves/E4-C13-test-RLS-profil-interdit-1.png`, `docs/preuves/E4-C13-test-RLS-profil-interdit-2-preuve.png`, `docs/jalon-3-guide-presentation.md`.
+
+### Modifié
+- `docs/architecture.md` & `docs/journal-de-bord.md` : validation de l'Étape 4 / Jalon 3 et cadrage de l'architecture hybride en 2 couches pour l'Étape 5.
+- `docs/preuves/README.md`, `docs/dossier-rncp-brouillon.md` (`Q3`) et `README.md` : intégration des preuves et liens du Jalon 3.
+
 ## [0.3.0] - 2026-12-15 — Jalon 2 : Design System, Maquettes & Application Next.js (`C9`, `C10`, `C13`)
 
 ### Ajouté

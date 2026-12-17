@@ -9,7 +9,7 @@ export default function LoginPage() {
   const router = useRouter();
   const supabase = createClient();
 
-  const [mode, setMode] = useState<"login" | "signup">("login");
+  const [mode, setMode] = useState<"login" | "signup" | "reset">("login");
   const [nomComplet, setNomComplet] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -37,7 +37,7 @@ export default function LoginPage() {
         }
         router.push("/episodes");
         router.refresh();
-      } else {
+      } else if (mode === "signup") {
         const { error } = await supabase.auth.signUp({
           email: email.trim(),
           password,
@@ -47,12 +47,21 @@ export default function LoginPage() {
         });
         if (error) {
           setErrorMsg(
-            "Impossible de créer le compte pour le moment. Vérifiez le format de l'e-mail et un mot de passe d'au moins 6 caractères."
+            "Impossible de créer le compte pour le moment. Vérifiez le format de l'e-mail et un mot de passe d'au moins 8 caractères."
           );
           return;
         }
         setInfoMsg(
           "Compte créé avec succès. Un administrateur Direction doit activer votre profil avant votre premier accès complet."
+        );
+        setMode("login");
+      } else {
+        const redirectTo = `${window.location.origin}/auth/callback?next=/reset-password`;
+        await supabase.auth.resetPasswordForEmail(email.trim(), {
+          redirectTo,
+        });
+        setInfoMsg(
+          "Si un compte correspond à cette adresse, un lien de réinitialisation a été envoyé."
         );
         setMode("login");
       }
@@ -107,6 +116,7 @@ export default function LoginPage() {
             onClick={() => {
               setMode("login");
               setErrorMsg(null);
+              setInfoMsg(null);
             }}
           >
             Connexion
@@ -120,6 +130,7 @@ export default function LoginPage() {
             onClick={() => {
               setMode("signup");
               setErrorMsg(null);
+              setInfoMsg(null);
             }}
           >
             Créer un compte
@@ -169,21 +180,54 @@ export default function LoginPage() {
             />
           </div>
 
-          <div className="field">
-            <label htmlFor="password">Mot de passe</label>
-            <input
-              id="password"
-              className="input"
-              type="password"
-              required
-              minLength={6}
-              autoComplete={
-                mode === "login" ? "current-password" : "new-password"
-              }
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-            />
-          </div>
+          {mode !== "reset" && (
+            <div className="field">
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "baseline",
+                  gap: 8,
+                }}
+              >
+                <label htmlFor="password">Mot de passe</label>
+                {mode === "login" && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMode("reset");
+                      setErrorMsg(null);
+                      setInfoMsg(null);
+                    }}
+                    style={{
+                      background: "none",
+                      border: "none",
+                      padding: 0,
+                      color: "var(--accent)",
+                      fontSize: 13,
+                      fontWeight: 600,
+                      cursor: "pointer",
+                      textDecoration: "underline",
+                    }}
+                  >
+                    Mot de passe oublié ?
+                  </button>
+                )}
+              </div>
+              <input
+                id="password"
+                className="input"
+                type="password"
+                required
+                minLength={mode === "signup" ? 8 : 6}
+                autoComplete={
+                  mode === "login" ? "current-password" : "new-password"
+                }
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+              />
+            </div>
+          )}
 
           <button
             type="submit"
@@ -195,8 +239,24 @@ export default function LoginPage() {
               ? "Traitement en cours..."
               : mode === "login"
               ? "Se connecter"
-              : "Créer mon compte"}
+              : mode === "signup"
+              ? "Créer mon compte"
+              : "Envoyer le lien de réinitialisation"}
           </button>
+
+          {mode === "reset" && (
+            <button
+              type="button"
+              className="btn"
+              style={{ width: "100%", marginTop: 8 }}
+              onClick={() => {
+                setMode("login");
+                setErrorMsg(null);
+              }}
+            >
+              Retour à la connexion
+            </button>
+          )}
         </form>
       </div>
     </div>

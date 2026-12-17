@@ -64,7 +64,11 @@
 - *Classification posée dès le cadrage* : séparation en 3 niveaux — données internes non sensibles (émissions, statuts d'épisodes), données personnelles sensibles (`invites.email`, `invites.telephone`), données commerciales sensibles (`campagnes_sponsors`) et secrets techniques (clés API / `service_role` exclusivement côté serveur).
 - *Architecture de résilience prévue* : appels externes effectués côté serveur + cache en base (`metriques_audience`) pour ne pas pénaliser le temps de chargement des pages et garantir un repli immédiat en cas de panne.
 - *Sécurité posée dès l'Étape 2 (RLS)* : RLS activé sur 10/10 tables, séparation des clés (`sb_publishable_` côté client vs `sb_secret_` hors navigateur), blocage automatique des comptes `en_attente`/`desactive` dans `private.current_user_role()`, isolation de `campagnes_sponsors` / `episode_sponsors` pour `direction` et de `invites` pour `production`/`direction`. Preuve archivée : `E2-C13-politiques-rls.png`.
-- *À compléter aux Étapes 4 et 5* : justification définitive du service choisi (Flux RSS / Spotify / Ausha), résultats des tests d'erreurs simulées, et capture du test à 2 comptes prouvant le blocage `diffusion` → `campagnes_sponsors`.
+- *Authentification, rôles et preuve RLS livrés au Jalon 3 (Étape 4)* :
+  - **Protection SSR & réinitialisation** : middleware Next.js (`src/middleware.ts`) rafraîchissant le JWT Supabase et redirigeant toute requête anonyme vers l'écran de connexion ; parcours mot de passe oublié et réinitialisation avec exigence de 8 caractères minimum et message générique anti-énumération.
+  - **3 rôles actifs & gouvernance Direction** : 3 comptes distincts confirmés et actifs en base (`direction`, `production`, `diffusion`), administrables depuis l'écran de pilotage via le panneau de gestion des accès protégé en base par la politique `profiles_update_direction`.
+  - **Preuve directe à 2 fenêtres (`diffusion` vs `direction`)** : en session `diffusion`, la page Invités bloque l'accès aux coordonnées privées (`E4-C13-test-RLS-profil-interdit-1.png`) et la vue Pilotage masque les campagnes sponsors tout en exécutant une requête de vérification directe vers PostgreSQL confirmant `0 ligne retournée — accès bloqué par RLS Supabase` sur `campagnes_sponsors` et `invites` (`E4-C13-test-RLS-profil-interdit-2-preuve.png`).
+- *À compléter à l'Étape 5* : justification définitive du service externe hybride (flux RSS réel paramétrable + couche analytique Direction) et résultats des tests des 3 cas d'erreur API.
 
 ---
 

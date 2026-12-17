@@ -8,17 +8,22 @@ import {
   Episode,
   formatDateFr,
   formatEuros,
+  Profile,
   ROLE_LABELS,
   STATUS_META,
   STATUS_ORDER,
   UserRole,
 } from "@/lib/types";
+import { RlsCheckCard } from "./RlsCheckCard";
 import { StatusBadge } from "./StatusBadge";
+import { TeamAccessPanel } from "./TeamAccessPanel";
 
 interface PilotageClientProps {
   episodes: Episode[];
   emissions: Emission[];
   campaigns: CampagneSponsor[];
+  teamProfiles: Profile[];
+  currentUserId: string;
   role: UserRole;
 }
 
@@ -26,6 +31,8 @@ export function PilotageClient({
   episodes,
   emissions,
   campaigns,
+  teamProfiles,
+  currentUserId,
   role,
 }: PilotageClientProps) {
   const isFoldDualPane = useIsFoldDualPane();
@@ -368,6 +375,15 @@ export function PilotageClient({
                 </p>
               </div>
             )}
+
+            {role === "direction" ? (
+              <TeamAccessPanel
+                initialProfiles={teamProfiles}
+                currentUserId={currentUserId}
+              />
+            ) : (
+              <RlsCheckCard role={role} />
+            )}
           </div>
         </div>
       </>
@@ -630,6 +646,15 @@ export function PilotageClient({
             <em>{ROLE_LABELS[role]}</em>.
           </p>
         </div>
+      )}
+
+      {role === "direction" ? (
+        <TeamAccessPanel
+          initialProfiles={teamProfiles}
+          currentUserId={currentUserId}
+        />
+      ) : (
+        <RlsCheckCard role={role} />
       )}
     </>
   );

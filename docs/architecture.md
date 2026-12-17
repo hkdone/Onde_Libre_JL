@@ -111,13 +111,17 @@ L'application livrera au minimum **3 écrans métier connectés** (+ écran de c
 
 ## 6. Stratégie d'intégration externe & gestion d'erreurs (C11, C12)
 
-### 6.1 Options comparées (décision arrêtée avant l'Étape 5)
+### 6.1 Options comparées (décision hybride arrêtée avant l'Étape 5)
 
 | Option | Données récupérables | Avantages | Limites / Contraintes |
 |---|---|---|---|
 | **Flux RSS Podcast (Apple Podcasts / hébergeur)** | Métadonnées épisodes publiés, dates, durées, URLs audio, identifiants GUID | Standard ouvert, zéro clé secrète requise, fiable pour vérifier les diffusions réelles | Ne fournit pas de compteurs d'écoutes (audience) |
 | **Spotify Web API (Show/Episodes)** | Métadonnées show & épisodes sur Spotify, dates de sortie, aperçus, liens externes | API REST JSON officielle documentée, OAuth client credentials | Pas de statistiques d'écoute détaillées dans l'API publique standard |
 | **Ausha API / Connecteur MCP dédié** | Métadonnées + statistiques d'audience (selon plan/accès) | Couvre directement diffusion + chiffres d'écoutes | Nécessite un compte/accès API partenaire actif |
+
+**Décision retenue : architecture hybride en 2 couches** :
+1. **Couche 1 — Intégration externe réelle & paramétrable (`C11`, `C12`)** : appel serveur Next.js (`/api/sync-audience`) vers un flux RSS public d'une émission au choix (ou API Apple Podcasts gratuite), URL configurable depuis l'interface, mesure réelle du temps de réponse, normalisation et écriture dans `metriques_audience`, avec option extensible de connecteur API à clé serveur (Ausha/Spotify via variables d'environnement, jamais exposée au navigateur).
+2. **Couche 2 — Analyse d'audience avancée Direction (jeu de démonstration métier)** : données analytiques complémentaires (courbe de rétention et minute de décrochage/« zap », durée optimale par émission, impact des invités, exposition/ROI des emplacements sponsors `pre_roll`/`mid_roll`/`post_roll`, avis auditeurs & recommandations éditoriales), réservées au rôle `direction` pour la démonstration métier des podcasts fictifs d'Onde Libre.
 
 *Décision d'architecture* : quel que soit le service retenu à l'Étape 5, **tous les appels externes sont exécutés côté serveur** (route API / Edge Function) pour protéger les credentials et normaliser le JSON avant écriture dans `metriques_audience`. L'UI lit la base locale (`metriques_audience`) pour garantir des temps de réponse rapides et déclenche une synchronisation à la demande ou planifiée.
 
